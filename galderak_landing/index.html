@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<title>Galderak · Askora Future Lab</title>
+<meta name="claude:search" content="Landing de Galderak, encuentros de Askora Future Lab para reflexionar sobre las grandes preguntas de la educación. Página de una sola columna con hero a sangre, esferas naranjas que flotan con el scroll, lista que se activa al desplazarse, ediciones con su gran pregunta, vídeos y formulario para proponer preguntas.">
+<meta name="description" content="Galderak: encuentros para reflexionar hoy sobre los grandes retos del mañana. Una iniciativa de Askora Future Lab.">
+<style>
+@font-face{font-family:Aeonik;src:url(assets/fonts/Aeonik-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Aeonik;src:url(assets/fonts/Aeonik-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+:root{color-scheme:light;--o:#FF7006;--g1:#F3F5F4;--g2:#A6A6A4;--g3:#C9CCCA;--t2:#2B2B2A;--t3:#4A4A48;--off:#8A8A87;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:#000;font:400 17px/1.55 Aeonik,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p{margin:0;font-weight:400}
+a{color:#000}
+.up{text-transform:uppercase}
+.lab{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.btn{min-height:56px;padding:0 30px;border-radius:999px;display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;font:500 14px Aeonik,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.dot{display:inline-block;border-radius:50%;background:var(--o);flex:none}
+.ph{position:absolute;inset:0;background:var(--g2)}
+.ph span{position:absolute;right:var(--pad);top:clamp(70px,10vw,170px);font-size:12px;letter-spacing:.16em;color:var(--t2)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- HEADER askora.com (reserva: lo sustituye el header general de la web) -->
+<style>
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad)}
+.ask img{height:22px;width:auto}
+.ask nav{flex:1 1 420px;min-height:44px;border:1px dashed #9A9A97;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);text-align:center;padding:0 16px}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;font:500 13px Aeonik,sans-serif;letter-spacing:.12em;color:var(--t3);cursor:pointer}
+.lang button{position:relative;transition:color .3s ease}
+.lang button::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.lang button[aria-pressed=true]{color:#000}.lang button[aria-pressed=true]::after{transform:scaleX(1)}
+.lang button:hover{color:var(--o)}.lang button:hover::after{transform:scaleX(1)}
+</style>
+<header class="ask">
+<img src="assets/img/logotipo_ASKORA.svg" alt="ASKORA">
+<div class="lang" role="group" aria-label="Idioma"><button aria-pressed="true" data-l="es" lang="es">ES</button><button aria-pressed="false" data-l="eu" lang="eu">EU</button></div>
+</header>
+
+<!-- 1 · HERO -->
+<style>
+.hero{position:relative;padding-top:calc(clamp(320px,80vw,1200px)*.0877)}
+.hero h1{position:absolute;top:0;left:50%;transform:translateX(-50%);width:clamp(320px,80vw,1200px);z-index:3;line-height:0}
+.hero h1 img{width:100%;height:auto;opacity:0;transform:translateY(-18px);animation:drop 1.1s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-m{position:relative;height:clamp(560px,calc(100vh - clamp(320px,80vw,1200px)*.0877 - 76px),920px);overflow:hidden;background:var(--g2)}
+.hero-m{container-type:size}
+.stage{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 2.098));aspect-ratio:1813/864;transform:translate(-50%,-57%) scale(1.22);will-change:transform;opacity:0;animation:fade 1.2s ease forwards}
+.ball{position:absolute;width:var(--s);aspect-ratio:1;transform:translate(-50%,-50%);transition:left 1.5s cubic-bezier(.55,0,.35,1),top 1.5s cubic-bezier(.55,0,.35,1)}
+.sh{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(90,45,25,.5),rgba(90,45,25,0));transition:left 1.5s cubic-bezier(.55,0,.35,1),width 1.5s cubic-bezier(.55,0,.35,1),height 1.5s cubic-bezier(.55,0,.35,1),opacity 1.5s ease}
+.vlab{position:absolute;top:50%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.vlab.l{left:clamp(12px,1.6vw,24px);transform:translateY(-50%) rotate(180deg)}
+.vlab.r{right:clamp(12px,1.6vw,24px);transform:translateY(-50%)}
+.hero-c{position:absolute;left:clamp(40px,4.4vw,72px);right:clamp(40px,4.4vw,72px);bottom:clamp(28px,4vw,64px);display:flex;flex-direction:column;gap:clamp(24px,3vw,44px)}
+.hero-t{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(600px,calc(100% - 80px));margin:0;text-align:center;font-size:clamp(18px,2.1vw,32px);line-height:1.22;letter-spacing:.08em;text-transform:uppercase}
+.hero-t .w{display:inline-block;overflow:hidden;vertical-align:top}
+.hero-t .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.wr .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.wr .w i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.wr.in .w i{transform:none}
+.hero-row{display:flex;justify-content:center;align-items:center;opacity:0;animation:fade 1s 1.4s forwards}
+.btn-hero{transition:background .3s ease,color .3s ease}.btn-hero:hover{background:var(--o);color:#000}
+.arw{animation:bob2 1.6s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(4px)}}
+.ed{display:flex;align-items:center;gap:.5em;font-size:13px;line-height:1}
+.ed .dot{width:.72em;height:.72em}
+@keyframes rise{to{transform:none}}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
+</style>
+<section class="hero" aria-label="Galderak">
+<h1><img src="assets/img/logotipo_GALDERAK.svg" alt="Galderak"></h1>
+<div class="hero-m">
+<div class="stage" role="img" aria-label="Dos esferas naranjas que cambian de posición en un estudio gris">
+<img src="assets/img/hero_fondo.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%">
+<span class="sh" id="shA"></span><span class="sh" id="shB"></span>
+<img class="ball" id="bA" src="assets/img/esfera_suelo.png" alt="" style="--s:19%">
+<img class="ball" id="bB" src="assets/img/esfera_flotando.png" alt="" style="--s:16.7%">
+</div>
+<p class="hero-t" id="heroT">_Encuentros para reflexionar hoy sobre los grandes retos del mañana</p>
+<div class="hero-c">
+<div class="hero-row">
+<a class="btn btn-hero" href="#encuentros">Ver los encuentros <svg class="arw" aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1v13M1 10l4 4 4-4"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2B · lista que se activa con el scroll -->
+<style>
+.sph{position:absolute;will-change:transform;pointer-events:none}
+.sph img{width:100%;height:auto;opacity:0;transform:scale(.55);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1.15)}
+.lt.in .sph img{opacity:1;transform:none}
+.ls .li{position:relative;z-index:1}
+.sph b{display:block;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.lt{height:min(320vh,3000px);position:relative}
+.ls{position:sticky;top:0;min-height:min(100vh,1000px);display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:40px clamp(48px,7vw,120px);padding:40px var(--pad)}
+.lv{flex:1 1 340px;max-width:min(640px,62vh);aspect-ratio:1;position:relative;overflow:hidden;background:var(--g1)}
+.lv>div{position:absolute;inset:0;opacity:0;transform:scale(.94);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.lv>div.on{opacity:1;transform:none}
+.lv .s{position:absolute;aspect-ratio:1}
+.lv .s img{width:100%;height:100%}
+.lv .s span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vid{background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;letter-spacing:.2em}
+.li{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,2.4vw,36px)}
+.li button{padding:0;border:0;background:none;text-align:center;max-width:720px;cursor:pointer;font:400 clamp(26px,3.4vw,50px)/1.06 Aeonik,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#C4C4C1;transition:color .4s}
+.li .on button{color:#000}
+.li .num{opacity:.3;transition:opacity .4s ease;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.14em;margin-bottom:12px}
+.li .on .num{opacity:1}
+.li .nd{width:8px;height:8px;border-radius:50%;background:var(--o)}
+.li .us{display:inline-block;overflow:hidden;width:0;opacity:0;vertical-align:bottom;transition:width .45s ease,opacity .45s ease}
+.li .on .us{width:.62em;opacity:1}
+.li .ld{display:inline-block;width:0;height:.5em;border-radius:50%;background:var(--o);vertical-align:.12em;margin-right:0;transition:width .4s ease,margin .4s ease}
+.li .on .ld{width:.5em;margin-right:.35em}
+.li p{max-width:720px;margin-inline:auto;font-size:clamp(20px,2.1vw,30px);line-height:1.32;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s ease,opacity .5s ease,margin .6s}
+.li .big-p{font-size:clamp(20px,2.1vw,30px);line-height:1.32}
+.li .on p{max-height:420px;opacity:1;margin-top:16px}
+@media (max-width:760px){.lt{height:min(280vh,2400px)}.ls{gap:24px;padding:24px var(--pad)}.lv{flex:none;width:min(62vw,40vh);margin:0 auto}.li{flex:1 1 100%}.li button{font-size:clamp(24px,7vw,34px)}}
+</style>
+<section aria-label="Cómo funciona Galderak" class="lt" id="lista">
+<div class="ls">
+<div class="sph sph2" data-s="1.3" style="left:6%;top:12%;width:clamp(48px,7vw,104px)"><b style="animation-delay:0s"><img src="assets/img/esfera_flotando.png" alt="" style="transition-delay:0.00s"></b></div>
+<div class="sph sph2" data-s="0.7" style="left:11%;bottom:10%;width:clamp(70px,11vw,170px)"><b style="animation-delay:-2s"><img src="assets/img/esfera_suelo.png" alt="" style="transition-delay:0.12s"></b></div>
+<div class="sph sph2" data-s="1.1" style="right:7%;top:15%;width:clamp(60px,9vw,140px)"><b style="animation-delay:-4s"><img src="assets/img/esfera_flotando.png" alt="" style="transition-delay:0.24s"></b></div>
+<div class="sph sph2" data-s="1.7" style="right:4%;bottom:8%;width:clamp(40px,6vw,90px)"><b style="animation-delay:-1s"><img src="assets/img/esfera_suelo.png" alt="" style="transition-delay:0.36s"></b></div>
+<div class="sph sph2" data-s="2.1" style="left:-2%;top:46%;width:clamp(50px,7vw,110px)"><b style="animation-delay:-3s"><img src="assets/img/esfera_suelo.png" alt="" style="transition-delay:0.48s"></b></div>
+<div class="sph sph2" data-s="0.9" style="right:24%;bottom:3%;width:clamp(32px,4vw,64px)"><b style="animation-delay:-5s"><img src="assets/img/esfera_flotando.png" alt="" style="transition-delay:0.60s"></b></div>
+<div class="li">
+<div class="lab">_Qué es Galderak</div>
+<div class="on"><div class="num"><span class="nd" aria-hidden="true"></span>01</div><button data-i="0"><span class="us" aria-hidden="true">_</span>Una gran pregunta</button><p class="big-p">Creemos que los grandes retos de la educación no se resuelven en solitario, y que antes de buscar soluciones hay que hacerse buenas preguntas. Por eso, en Galderak nos sentamos a conversar: para escuchar, compartir experiencias reales y sumar miradas distintas. Sin respuestas cerradas, pensando juntas y juntos.</p></div>
+<div><div class="num"><span class="nd" aria-hidden="true"></span>02</div><button data-i="1"><span class="us" aria-hidden="true">_</span>Tres miradas expertas</button><p>Perspectivas complementarias que inspiran y provocan, sin buscar una única respuesta.</p></div>
+<div><div class="num"><span class="nd" aria-hidden="true"></span>03</div><button data-i="2"><span class="us" aria-hidden="true">_</span>Una conversación que llega más lejos</button><p>Una conversación abierta a la comunidad educativa y que trasciende el espacio físico en formato de píldoras de conocimiento.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 3 · ENCUENTROS -->
+<style>
+.enc{padding:clamp(40px,5vw,80px) 0 clamp(80px,9vw,140px)}
+.enc-h{padding:0 var(--pad) clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.enc-h h2{font-size:clamp(30px,4.4vw,64px);line-height:1.05;letter-spacing:.04em;text-transform:uppercase}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills a{min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;border:1px solid #000;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.pills a.cur{background:#000;color:#fff}
+.pills a{gap:0;transition:background .3s ease,border-color .3s ease}
+.pills a.cur .dot{margin-right:10px}
+.pills .pd{width:0;height:10px;border-radius:50%;background:#000;flex:none;transition:width .3s ease,margin .3s ease}
+.pills a:not(.cur):hover{background:var(--o);border-color:var(--o)}
+.pills a:not(.cur):hover .pd{width:10px;margin-right:10px}
+.pills a.yt .pl{width:18px;height:18px;color:var(--o);margin-right:10px;flex:none;transition:color .3s ease}
+.pills a.yt:hover .pl{color:#000}
+.edi+.edi{margin-top:clamp(80px,9vw,140px)}
+.eh{position:relative;min-height:clamp(600px,58vw,860px);overflow:hidden;background:var(--g2)}
+.eh .ph{will-change:transform;inset:-12% 0}
+.eh-or{background:var(--o)}
+.eh-or .meta .dot{background:#000}
+.eh-or .ph{background:transparent}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.eh .ph span{top:auto;bottom:auto;left:0;right:0;top:50%;text-align:center}
+.eh-t{position:absolute;left:var(--pad);right:var(--pad);top:clamp(24px,3vw,44px);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 28px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.meta b{font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.big{font-size:clamp(96px,15vw,230px);line-height:.8;letter-spacing:-.03em}
+.eh-b{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,4.4vw,72px);display:flex;flex-direction:column;gap:18px}
+.ctx{max-width:max(calc((100% - 264px) / 4 + 48px),240px);font-size:clamp(15px,1.3vw,18px);font-weight:400}
+.eh-b h3{max-width:900px;font-size:clamp(28px,4.6vw,72px);line-height:1.04;letter-spacing:.01em;text-transform:uppercase}
+.eb{padding:clamp(40px,5vw,72px) var(--pad) 0;display:flex;flex-direction:column;gap:clamp(48px,5vw,80px)}
+.lead-w{display:flex;flex-direction:column;gap:20px}
+.lead{max-width:900px;font-size:clamp(19px,1.7vw,24px);line-height:1.5}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.h4{font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.arr{display:flex;gap:8px}
+.arr button{width:48px;height:48px;border:0;border-radius:50%;background:var(--o);color:#000;font:500 18px Aeonik,sans-serif;cursor:pointer;transition:background .3s ease,color .3s ease}
+.arr button:hover:not(:disabled){background:#000;color:#fff}
+.arr button:disabled{opacity:.3;cursor:default}
+.arr button{display:inline-flex;align-items:center;justify-content:center}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:20px}
+.car::-webkit-scrollbar{display:none}
+.car>div{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.car .vid{aspect-ratio:9/16}
+.car .vid .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car .vid:has(.th)::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 22%,rgba(0,0,0,0) 45%);pointer-events:none}
+.car .vid,.res .vid{position:relative;cursor:pointer}
+.car .vid::after,.res .vid::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);border:3px solid transparent;transition:background .35s ease,border-color .35s ease}
+.car .vid:hover::after,.res .vid:hover::after{background:rgba(255,255,255,.4);border-color:var(--o)}
+.car .vid::after{background:rgba(0,0,0,0);z-index:1}
+.car .vid{overflow:hidden}
+.car .vid::after{border:3px solid transparent}
+.car .vid:hover::after,.car .vid:focus-visible::after{background:rgba(0,0,0,.72);border-color:var(--o)}
+.car .vid .th{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.car .vid:hover .th,.car .vid:focus-visible .th{transform:scale(1.08)}
+.car .cp{position:absolute;left:50%;top:50%;z-index:2;width:clamp(56px,4.4vw,72px);height:clamp(56px,4.4vw,72px);border-radius:50%;background:var(--o);color:#000;display:flex;align-items:center;justify-content:center;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.car .cp svg{width:34%;height:34%;margin-left:7%}
+.car .vid:hover .cp,.car .vid:focus-visible .cp{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.car .pl{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:-6px}
+.car b{font-size:15px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.car small{font-size:13px;color:var(--t3)}
+@media (max-width:900px){.car>div{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:480px){.car>div{flex-basis:72%}}
+.mir{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px 40px;margin-top:28px}
+.mir>div{display:flex;flex-direction:column;gap:12px}
+.n{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.n .dot{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;letter-spacing:0}
+.nm{font-size:clamp(26px,2.4vw,34px);letter-spacing:.06em;text-transform:uppercase;line-height:1.05;white-space:pre-line}
+.cg{font-size:15px;font-weight:500}
+.bio{font-size:15px;line-height:1.55;color:var(--t2)}
+.res{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center}
+.res .vid{flex:0 0 auto;width:100%;margin:0;aspect-ratio:16/9}
+.res .vid{overflow:hidden}
+.res .vid::after{display:none}
+.res .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1);transition:filter .45s ease}
+.res .vid:hover .poster,.res .vid:focus-visible .poster{filter:brightness(.28)}
+.play{position:relative;z-index:1;--h:clamp(64px,5.6vw,84px);height:var(--h);min-width:var(--h);padding:0;border-radius:999px;background:var(--o);color:#000;display:inline-flex;align-items:center;justify-content:center;font:500 clamp(13px,1vw,15px) Aeonik,sans-serif;letter-spacing:.2em;transition:padding .45s cubic-bezier(.2,.7,.2,1)}
+.play .lbl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;margin-right:0;transition:max-width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,margin-right .45s cubic-bezier(.2,.7,.2,1)}
+.play svg{width:clamp(20px,1.8vw,26px);height:auto;flex:none;margin-left:4px}
+.res .vid:hover .play,.res .vid:focus-visible .play{padding:0 clamp(28px,2.6vw,38px)}
+.res .vid:hover .play .lbl,.res .vid:focus-visible .play .lbl{max-width:200px;opacity:1;margin-right:14px}
+.res>div:last-child{flex:1 1 100%;display:flex;flex-direction:column;gap:14px}
+.res .t{font-size:clamp(26px,2.6vw,38px);letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.links{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.links a{min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px}
+/* Overlay de vídeo */
+.vid{border:0;width:100%;font:500 13px Aeonik,sans-serif;letter-spacing:.2em;color:#000;padding:0}
+.vo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s ease}
+.vo.open{opacity:1}
+.vo[hidden]{display:none}
+.vo-f{height:min(82vh,calc(90vw * 16 / 9));aspect-ratio:9/16;background:#000;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.vo.open .vo-f{transform:none}
+.vo-f.h{height:auto;width:min(90vw,calc(82vh * 16 / 9));aspect-ratio:16/9}
+.vo-f iframe{width:100%;height:100%;border:0;display:block}
+.vo-x{position:absolute;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);display:flex;align-items:center;gap:14px;background:none;border:0;color:#fff;font:500 13px Aeonik,sans-serif;letter-spacing:.16em;cursor:pointer;padding:0}
+.vo-x i{width:48px;height:48px;border-radius:50%;background:var(--o);color:#000;display:inline-flex;align-items:center;justify-content:center;transition:background .3s ease,color .3s ease}
+.vo-x:hover i{background:#fff;color:#000}
+
+</style>
+<section class="enc" id="encuentros">
+<div class="enc-h">
+<h2 class="rv">_Encuentros</h2>
+<nav class="pills" aria-label="Ediciones"><a class="cur" href="#edicion-02"><span class="dot" style="width:10px;height:10px" aria-hidden="true"></span>02 · Bienestar emocional</a><a href="#edicion-01"><span class="pd" aria-hidden="true"></span>01 · Educación medioambiental</a></nav>
+</div>
+
+<article class="edi" id="edicion-02">
+<div class="eh eh-or">
+<div class="ph"><img src="assets/img/textura_pelotas_02_bn.jpg" alt=""></div>
+<div class="eh-t"><div class="meta"><b><span class="dot" style="width:10px;height:10px" aria-hidden="true"></span>Edición 02</b><span>_3 de diciembre de 2026</span><span>_Universidad de Deusto, Campus de Bilbao</span></div><div class="big" aria-hidden="true">02</div></div>
+<div class="eh-b rv"><div class="ctx">Ante el creciente reto de la salud mental en la infancia y la juventud</div><h3 class="wr">_¿Cómo podemos crear escuelas que favorezcan el bienestar emocional de las generaciones del futuro?</h3></div>
+</div>
+<div class="eb">
+<p class="lead rv">Un reto que ya está en las aulas y que marcará el futuro de la educación. Esta vez lo conversamos en la universidad, con quienes serán el profesorado del mañana, para reconocer lo avanzado, entender lo que aún preocupa y descubrir qué más podemos activar.</p>
+<div>
+<div class="row"><h4 class="h4">_Píldoras del encuentro</h4><div class="arr"><button aria-label="Píldora anterior" data-d="-1"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H2M6 1L2 5l4 4"></path></svg></button><button aria-label="Píldora siguiente" data-d="1"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10 1l4 4-4 4"></path></svg></button></div></div>
+<div class="car" tabindex="0" aria-label="Píldoras de la edición 02">
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Elsa Fuente Do Rosario</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Aitana Fernández Villardón</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Irene Manjarrés Rasero</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Conversación</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Elsa Fuente Do Rosario</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Aitana Fernández Villardón</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Irene Manjarrés Rasero</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo">VIDEO<span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Conversación</b><small>[Título pendiente]</small></div>
+</div>
+</div>
+<div>
+<h4 class="h4">_Tres miradas expertas</h4>
+<div class="mir">
+<div class="rv"><div class="n"><span class="dot">1</span>Realidad social y retos de la infancia</div><div class="nm">Elsa
+Fuente
+Do Rosario</div><div class="cg">Coordinadora de UNICEF Comité País Vasco</div><p class="bio">Una fotografía de la salud mental de la infancia y la adolescencia a partir de los estudios e indicadores de UNICEF.</p></div>
+<div class="rv"><div class="n"><span class="dot">2</span>Investigación y evidencia científica</div><div class="nm">Aitana
+Fernández
+Villardón</div><div class="cg">Universidad de Deusto · Equipo de investigación eDucaR</div><p class="bio">Doctora en Educación y psicóloga. Investiga la promoción de la salud mental en entornos educativos (IMPROVA, MERIT Award).</p></div>
+<div class="rv"><div class="n"><span class="dot">3</span>Experiencia educativa</div><div class="nm">Irene
+Manjarrés
+Rasero</div><div class="cg">Responsable de Orientación · EGILUZE Taldea</div><p class="bio">Docente del centro Egiluze, donde impulsan acciones para abordar este tema desde las aulas.</p></div>
+</div>
+</div>
+<div class="lead-w"><div class="row"><h4 class="h4">_No te lo pierdas</h4><nav class="pills" aria-label="Más sobre el encuentro"><a class="yt" href="#"><svg class="pl" aria-hidden="true" viewBox="0 0 24 24" width="12" height="12"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Ver la playlist completa en YouTube</a><a class="yt" href="#"><svg class="pl" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><mask id="fm1"><rect width="24" height="24" fill="#fff"/><path d="M15 2v5h5" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4.5" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></mask></defs><path d="M5 2h10l5 5v15H5z" fill="currentColor" mask="url(#fm1)"/></svg>Leer la crónica del encuentro</a></nav></div><div class="res">
+<button class="vid" data-h="1" type="button" data-yt="videoseries?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" aria-label="Reproducir vídeo"><img class="poster" src="assets/img/poster_edicion_02.jpg" alt=""><span class="play" aria-hidden="true"><span class="lbl">VER VIDEO</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button>
+
+</div></div>
+</div>
+</article>
+
+<article class="edi" id="edicion-01">
+<div class="eh eh-or">
+<div class="ph"><img src="assets/img/textura_pelotas_01_bn.jpg" alt=""></div>
+<div class="eh-t"><div class="meta"><b><span class="dot" style="width:10px;height:10px" aria-hidden="true"></span>Edición 01</b><span>_26 de noviembre de 2025</span><span>_Tabakalera, Donostia</span></div><div class="big" aria-hidden="true">01</div></div>
+<div class="eh-b rv"><div class="ctx">Educación medioambiental en tiempos de negacionismo climático</div><h3 class="wr">_¿Cómo educar medioambientalmente a la juventud en un contexto de negacionismo climático?</h3></div>
+</div>
+<div class="eb">
+<p class="lead rv">La crisis climática es un reto complejo que necesita enfoques múltiples y, sobre todo, acción desde lo cotidiano. Hablamos de micromisiones, de cooperación y de la emoción como motor del aprendizaje.</p>
+<div>
+<div class="row"><h4 class="h4">_Píldoras del encuentro</h4><div class="arr"><button aria-label="Píldora anterior" data-d="-1"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H2M6 1L2 5l4 4"></path></svg></button><button aria-label="Píldora siguiente" data-d="1"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13M10 1l4 4-4 4"></path></svg></button></div></div>
+<div class="car" tabindex="0" aria-label="Píldoras de la edición 01">
+<div><button class="vid" type="button" data-yt="svmwEomRdXA" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/svmwEomRdXA/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Antonella Broglia</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="1a74KBjYFdc" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/1a74KBjYFdc/maxres1.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Asier Arambarri</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="95c1dcpLTFA" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/95c1dcpLTFA/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Aitor Pagaldai</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="nGaRaYPwTHE" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/nGaRaYPwTHE/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Conversación</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="DsyGmMpTmtI" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/DsyGmMpTmtI/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Antonella Broglia</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="5BXAisZa0XY" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/5BXAisZa0XY/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Asier Arambarri</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="zn4Kdtu1h1s" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/zn4Kdtu1h1s/maxresdefault.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Aitor Pagaldai</b><small>[Título pendiente]</small></div>
+<div><button class="vid" type="button" data-yt="kkWn8dSpD44" data-h="1" aria-label="Reproducir vídeo"><img class="th" src="https://i.ytimg.com/vi/kkWn8dSpD44/maxres1.jpg" alt="" loading="lazy"><span class="cp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button><b>Conversación</b><small>[Título pendiente]</small></div>
+</div>
+</div>
+<div>
+<h4 class="h4">_Tres miradas expertas</h4>
+<div class="mir">
+<div class="rv"><div class="n"><span class="dot">1</span>Comunicación medioambiental</div><div class="nm">Antonella
+Broglia</div><div class="cg">Experta en comunicación medioambiental · Embajadora de Ashoka</div><p class="bio">Propone abordar la crisis climática desde las micromisiones: empezar por lo que emociona, motiva y empodera.</p></div>
+<div class="rv"><div class="n"><span class="dot">2</span>Mirada institucional</div><div class="nm">Asier
+Arambarri</div><div class="cg">Director de Innovación Social y ODS · Gobierno Vasco</div><p class="bio">Defiende la cooperación ante los problemas complejos, con los centros educativos como espacios privilegiados para el cambio.</p></div>
+<div class="rv"><div class="n"><span class="dot">3</span>Experiencia educativa</div><div class="nm">Aitor
+Pagaldai</div><div class="cg">Director de la ikastola Lauaxeta</div><p class="bio">Comparte la experiencia de Lauaxeta, donde la emoción es el motor del aprendizaje e implica a alumnado, profesorado y familias.</p></div>
+</div>
+</div>
+<div class="lead-w"><div class="row"><h4 class="h4">_No te lo pierdas</h4><nav class="pills" aria-label="Más sobre el encuentro"><a class="yt" href="https://youtube.com/playlist?list=PLIvz0P_1UJ37YVu0LQF6O-thDeghqpqjg" target="_blank" rel="noopener"><svg class="pl" aria-hidden="true" viewBox="0 0 24 24" width="12" height="12"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Ver la playlist completa en YouTube</a><a class="yt" href="https://www.askora.com/noticias/askora/galderak-1-0-un-espacio-para-inspirarnos-y-reflexionar-sobre-educacion-y-medioambiente/" target="_blank" rel="noopener"><svg class="pl" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><mask id="fm2"><rect width="24" height="24" fill="#fff"/><path d="M15 2v5h5" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4.5" stroke="#000" stroke-width="1.4" stroke-linecap="round"/></mask></defs><path d="M5 2h10l5 5v15H5z" fill="currentColor" mask="url(#fm2)"/></svg>Leer la crónica del encuentro</a></nav></div><div class="res">
+<button class="vid" data-h="1" type="button" data-yt="mXfsC_ek_ak" aria-label="Reproducir vídeo"><img class="poster" src="assets/img/poster_edicion_01.jpg" alt=""><span class="play" aria-hidden="true"><span class="lbl">VER VIDEO</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span></button>
+
+</div></div>
+</div>
+</article>
+</section>
+
+<!-- 4 · ASKORA FUTURE LAB -->
+<style>
+.fl{background:var(--g1);padding:clamp(80px,10vw,152px) var(--pad)}
+.fl blockquote{margin:0;max-width:1240px}
+.fl blockquote .dot{width:.72em;height:.72em;margin-right:.3em;vertical-align:.02em}
+.fl blockquote p{font-size:clamp(28px,4.2vw,64px);line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.cols{display:flex;flex-wrap:wrap;gap:40px 72px;align-items:flex-start;margin-top:clamp(64px,8vw,120px)}
+.fl-c{flex-direction:column;flex-wrap:nowrap;margin-left:0}
+.fl-g{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;align-items:start;margin-top:clamp(64px,8vw,120px)}
+.fl-g .fl-c{margin-top:0}
+.pile{position:relative;aspect-ratio:3/2;margin:24px 16px 0 8px}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(var(--x,0),calc(var(--y,0px) - 60px)) rotate(var(--r,0deg)) scale(1.08);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .25s ease}
+.pile img.on{opacity:1;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg)) scale(1)}
+@media (max-width:900px){.fl-g{grid-template-columns:1fr}}
+.fl-c>div{flex:none!important;width:100%}
+
+.cols>div{flex:1 1 400px;display:flex;flex-direction:column;gap:24px}
+.cols h2{font-size:clamp(22px,2.2vw,32px);line-height:1.22;letter-spacing:.05em;text-transform:uppercase}
+.cols p{color:var(--t2)}
+</style>
+<section class="fl" id="future-lab">
+<blockquote class="rv"><p class="wrq"><span class="dot" aria-hidden="true"></span>«En Askora aprendimos que una pregunta puede transformar un comedor. <span class="dot" aria-hidden="true"></span>En Galderak queremos compartir las preguntas que pueden ayudarnos a transformar las escuelas.»</p></blockquote>
+<div class="fl-g">
+<div class="pile" role="group" aria-label="Fotos del encuentro Galderak 2.0 en Deusto"><img src="assets/img/deusto_01.jpg" alt="Participante escribiendo su pregunta en un pósit naranja" loading="lazy"><img src="assets/img/deusto_02.jpg" alt="Participante escribiendo su pregunta" loading="lazy"><img src="assets/img/deusto_03.jpg" alt="Participante pegando pósits en el panel de preguntas" loading="lazy"><img src="assets/img/deusto_04.jpg" alt="Asistentes al encuentro junto al panel de Galderak" loading="lazy"><img src="assets/img/deusto_05.jpg" alt="Participante leyendo las preguntas del panel" loading="lazy"><img src="assets/img/deusto_06.jpg" alt="Participante colgando su pregunta en el panel" loading="lazy"><img src="assets/img/deusto_07.jpg" alt="Mano colocando un pósit en el panel" loading="lazy"><img src="assets/img/deusto_08.jpg" alt="Participante fotografiando el panel de preguntas" loading="lazy"></div>
+<div class="cols fl-c">
+<div class="rv"><img src="assets/img/logotipo_ASKORA_future_lab_vertical.svg" alt="Askora Future Lab" style="width:200px;height:auto"><h2>¿Por qué una empresa que gestiona comedores escolares se hace preguntas sobre el futuro de la educación?</h2></div>
+<div class="rv"><p>Cada día comen con Askora cerca de 9.000 niñas y niños en colegios e ikastolas de Euskadi. Hace diez años nos preguntamos qué comedor querían quienes lo viven cada día. De esa pregunta nació Askora Mahi-Mahi, un modelo que convierte el comedor en una experiencia educativa y divertida. Porque entendemos el comedor como una extensión de las aulas, donde educar importa tanto como comer bien.</p><p>Askora Future Lab es el espacio desde el que seguimos haciéndonos preguntas con la mirada puesta en el futuro.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 4B · EL ORIGEN -->
+<style>
+.orig{padding:clamp(80px,10vw,152px) var(--pad)}
+.frame{position:relative;padding:clamp(36px,4.5vw,72px) clamp(24px,4.5vw,72px)}
+.frame>*:not(.fs){position:relative}
+.sotf{display:block;width:100%;height:auto}
+.qh{max-width:1180px;margin-top:clamp(32px,4vw,56px)}
+.frame .fs{position:absolute;overflow:visible;color:var(--o);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+.frame .fs-t{top:0;left:0;width:100%;height:38.4px;clip-path:inset(0 100% 0 0)}
+.frame .fs-r{top:0;right:0;height:100%;width:31.3px;clip-path:inset(0 0 100% 0)}
+.frame .fs-b{bottom:0;left:0;width:100%;height:36.3px;clip-path:inset(0 0 0 100%)}
+.frame .fs-l{top:0;left:0;height:100%;width:43.2px;clip-path:inset(100% 0 0 0)}
+.frame.in .fs{clip-path:inset(0)}
+.frame.in .fs-r{transition-delay:.3s}.frame.in .fs-b{transition-delay:.6s}.frame.in .fs-l{transition-delay:.9s}
+.frame h2{position:relative;font-size:clamp(34px,6vw,96px);line-height:1.04;letter-spacing:.02em;text-transform:uppercase}
+.orig .cols>div{gap:22px}
+.slot{width:100%;aspect-ratio:4/5;background:#D9DCDA;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--t3);text-align:center;padding:16px}
+figcaption{font-size:13px;line-height:1.45;color:var(--t3);margin-top:12px}
+.thanks{font-size:clamp(20px,1.8vw,26px);line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#000!important}
+</style>
+<section class="orig" id="origen">
+<div class="frame">
+<svg class="fs fs-t" aria-hidden="true" viewBox="0 0 610.05 32" preserveAspectRatio="none" fill="currentColor"><path d="M600.261,28.653c.321-.056.159-.257-.713-.288l-.642.267Z"/><path d="M594.463,27.615c-1.034.073-2.234.25-1.6.591,1.036-.224,1.271-.079,2.389-.355.873.031,1.509.22,1.353.324a10.47,10.47,0,0,0,1.829.013,12.282,12.282,0,0,0-4.057-.368c-.315-.095,0-.153.081-.2"/><path d="M509.524,20.94l.545.073a5.235,5.235,0,0,0-.545-.073"/><path d="M456.843,17.516a1.417,1.417,0,0,0,.593-.033c-.374,0-.681,0-.593.033"/><path d="M447.863,16.653l.529.05a1.876,1.876,0,0,0-.529-.05"/><path d="M509.524,20.94l-1.4-.191c-.1.1.716.123,1.4.191"/><path d="M582.69,27.463a6.332,6.332,0,0,0,.77-.024l-.72-.022a.254.254,0,0,1-.05.046"/><path d="M532.761,22.248l.428.03a2.806,2.806,0,0,0,.364-.1Z"/><path d="M550.579,23.475c-.4-.04-.562.217-.725.323a2.4,2.4,0,0,1,.892-.121c.011-.05-.038-.115-.167-.2"/><path d="M578.784,26.068l.505,0-.505,0"/><path d="M520.011,21.31a.328.328,0,0,0-.156-.106c0,.033.06.069.156.106"/><path d="M20.793,10.273c.014-.019-.006-.031,0-.048-.1.029-.135.048,0,.048"/><path d="M.074,9.264l.287-.019A.322.322,0,0,0,.42,9.094Z"/><path d="M431.408,15.438l.073.009c.435-.008.189-.015-.073-.009"/><path d="M280.077,9.539c1.708.288-2.8.229-.225.568-.238-.111,2.358-.352.225-.568"/><path d="M582.232,27.391l-.73-.054c.332.035.556.051.73.054"/><path d="M279.852,10.107v0l.266.033-.266-.035"/><path d="M393.434,13.713a1.482,1.482,0,0,0,.382.135c-.012-.028-.1-.065-.382-.135"/><path d="M421.7,15.469,421,15.4c.276.039.5.06.7.073"/><path d="M378.731,13.406a6.008,6.008,0,0,0-1.029-.07,1.359,1.359,0,0,0,.157.041,2.907,2.907,0,0,1,.872.029"/><path d="M363.441,12.769l.28.065.485.006Z"/><path d="M67.279,9.609a2.878,2.878,0,0,1-.708-.235c.237.189-2.01.278.708.235"/><path d="M582.694,27.312a.824.824,0,0,1-.462.08l.508.025c.048-.037.06-.073-.046-.1"/><path d="M378.016,15.492l-2.426-.153c.678.058,1.559.113,2.426.153"/><path d="M177.026,9.754l-.558.027a2.565,2.565,0,0,0,.558-.027"/><path d="M368.382,15.086a10.129,10.129,0,0,0-1.36-.242,1.705,1.705,0,0,0-.285.059Z"/><path d="M66.566,9.371l0,0,0,0"/><path d="M50.563,10.156c2.316-.013,1.084-.354,1.574-.562,2.763-.125,1.281.248,2.224.42,1.725-.11,3.046-.446,4.333-.444.1.058.347.076.054.152,1.822-.3,5.417-.063,7.54-.436a.838.838,0,0,1,.278.086c-.346-.174-.4-.354-.33-.481,1.038-.016,1.925-.242,2.317-.015a2.414,2.414,0,0,0-.986.168l1.087-.111c.982.323-1.484.13-1.482.374,2.121-.127,4.591-.424,6.217-.346.342.321-3.8.144-1.629.414l-2.516-.1c1.925.495-1.529-.022.241.509,3.31.067,3.7-.206,7-.126.742-.182-.247-.267.5-.448,4.692-.338,3.7.8,7.147.36a7.09,7.09,0,0,1,3.694-.42l-.836.37c3.205.026,1.827-.533,5.184-.3-.6.146-2.518.13-2.033.172,2.175.282,1.537-.213,3.209-.218l.347.323c3.411-.06,7.169-.307,10.948-.378-.209.1-.856.2.028.3,4.765-.185,10.173.009,14.77.229l1.756-.276c.409,0,.758.129.316.183,1.791.112.093-.179.954-.286,1.019-.016,1.346.166.7.249A93.835,93.835,0,0,1,135.5,9.344l-.65.081c2.593.122,2.929-.565,5.334-.3l-.461.047c5.628.138,11.852-.1,16.143.375.82-.4,5.571.232,5.937-.328,3.212.31,2.291.4,6.816.631,1.208.038,1.8-.334,3.3-.378l.034.294,2.032-.289,1.077.362,1.4-.063c-.558-.023-1.185-.143-1.1-.228a21.085,21.085,0,0,1,5.388.408l5.184-.2a7.338,7.338,0,0,1-1.672.219c2.77-.275.5.315,3.037.063-.339-.071.185-.174.244-.232a49.018,49.018,0,0,0,6.264.2l-.411.2c3.842.112,8.1.029,12.415.1-1.546-.119-1.185-.465.08-.479l.5.318c.82-.179-1.319-.138.361-.347,1.61.061,1.077.371.151.457l1.96-.076c.114.094-.346.136-.468.252.807-.179,3.375.365,4.54.048l.109.1c4.311.069,6.268-.007,9.78.032.074-.268,1.446-.187,2.5-.386,2.579.141,5.439.414,8.549.459,2.187-.086.642-.213,1.628-.352.156.248,3.261.294,1.647.435,3.733.04,4.767.055,9.491-.042-.51-.111-1.085-.166-.785-.244.858-.021,1.947.145,1.821.26l-.226.021c5.306-.248,12.209.972,16.44.568l-.238.018,4.381-.143c2.011.1-1.212.151.274.343,4.728-.276,7.452.269,11.345.105,2.987.805,10.673.249,14.719.823l-.229-.177a6.254,6.254,0,0,1,2.038.194c-.106-.135-1.134-.184-.479-.259,8.894.041,18.334.861,27.438,1.312,3.33.161,1.922-.813,6.108-.263l-1.2.273c6.738-.163,13.748.5,20.341.453a3.257,3.257,0,0,1-1.053.125,18.618,18.618,0,0,0,5.171.032c1.024.064.231.179.858.3,1.389.193,3.512-.149,4.243.109.125.042-.394.058-.65.065.913-.075,4.232.2,3.373-.1,2.465.224,4.73.073,6.693.308,1.3-.242,4.222.313,4.648-.088-.2.426,4.315.517,5.886.4-.529.106,1.351.2.731.351,1.782.076,3.418.073,3.118-.164,3.259.669,6.617-.107,8.435.641,5.3.015,10.209.086,14.975.208-.193.422-5.265-.2-5.082.258,4.525.034,7.148-.214,11.622.1,1.157.112-.667.156-1.063.211,4.522.028,8.721.492,12.747.463a3.614,3.614,0,0,1-.859.071c.792.028,1.837.161,1.757-.039l-.774.011c-1.248-.35,3.173-.425,3.322-.569-1.372.49,3.958.352,1.788.946.523-.01,1.18-.068,1.068-.2.77.079,1.012.168.22.276,2.84.042,1.844-.218,4.411-.078-.014.094-.534.1-.806.2a23.651,23.651,0,0,1,4.791-.037c-.133.05.114.138-.533.1,3.728.169,6.378-.156,10.456.24-1.228.346,1.383.208,1.58.575l2.2.018-.872-.224c1.924.12,3.64-.039,5.288.175l-1.439.062,3.611.146-2.034-.255c1.958-.068-.183-.464,2.374-.213-.523.005,1.925.119,2.916.388H461.5a16.878,16.878,0,0,1,3.363.054c.363.136-.32.376-.084.466.957-.242,4.513.185,5.721-.062-.4.05-.433.237-.305.282l.8-.194c.887.129,1.016.175.862.315,2.679.2-.825-.5,2.347-.119a6.465,6.465,0,0,1-.657.054c3.191.289,6.186.211,9.117.5.845.41-2.572-.064-1.6.3,4.239.179,8.8.093,12.888.454l-.761-.089c.6-.469,3.036.45,5.123.346-.51,0-.683.237-.542.19,2.8.265,5.744.25,10.007.37l-.536.1c1.646.224,4.351.351,6.133.526.539-.094,1.559-.007.951-.236,5.457,1.106,10.535.273,15.376,1.252-.584-.039-1.4.015-.935.049l4.169.177c-.314-.242-.536-.172-1.4-.406a14.364,14.364,0,0,1,2.748-.036c-1.881.013-.008.356.791.536-.131-.078.151-.132.088-.206,2.146.547.4-.416,3.344.06l-.165.1c1.115.021,2.149-.059,3.345.06.478.29-1.191.034-1.282.238,1.683.106,3.354-.243,4.858.119-.719.019-1.747-.052-2.467-.034a15.023,15.023,0,0,0,3.063.492l-.121-.015,2.839.338-.72-.133c2.153-.513,4.295.186,7.163-.046-2.787.214-.473.2-.705.479.718.133,1.812.3,1.492.359,1.358-.137,2.224.344,4.141.139.078.1,1.433.111,1.113.323,1.748.052-.4-.191-.245-.3,2.711-.133,6.282.869,10.177.729,3.344.08,3.984-.185,7.086-.1,1.032.23-.88.271-.88.271a28.41,28.41,0,0,0,4.534.36c-.328.055,0,.149.473.291,1.274.076.877-.271,2.545,0a6.132,6.132,0,0,1-1.3.273c1.506.033,3-.026,4.559.012.4.193-.956.172-1.511.235a30.179,30.179,0,0,0,5.09-.008l-1.111-.18c.636.037.309.246-.164.256-1.511.085-2.149-.256-2.226-.357l1.11.028c-1.093-.634-4.447-.259-6.67-.463l.959-.325-2.309.151c-.477-.141-.792-.388.311-.362-1.58-.32-1.423.031-2.777-.294-.148-.045-.079-.058.063-.063l-1.568,0c.312-.06-.238-.3.715-.169-2.781-.446-4.535-.055-5.566-.437l.236-.006c-3.892-.167-.4.261-3.335.376l-1.906-.87-.4.262c-.4-.043-1.19-.125-1.035-.231-1.505.083.245.146-.634.268-1.908-.424-5.327-.273-5.727-.768-.709.172,1.832.3-.238.309-.551-.539-2.387-.085-4.132-.439.56-.219,2.219.038.473-.318-1.1.359-3.425-.341-4.917-.365-.1.341-3.242-.086-5.744-.151.166-.1-4.68-.526-6.991-.817l.072-.053c-.473.318-2.862.081-4.61.029.083-.206.4-.266,1.353-.292l-1.638-.116a8.419,8.419,0,0,1-1.975.072l.43-.232c-2.182-.14-4.412-.013-7.206-.377-.174.234,2.186.825-.793.794-.1-.138-.2-.37.585-.375a7.724,7.724,0,0,1-1.423-.039l1.2-.144c-1.271-.182-.681.141-1.7.055.033-.187-.748-.185-.591-.325a9.6,9.6,0,0,0,1.283.088,17.045,17.045,0,0,1-2.986-.484c.093.114-.018.253-.863.222-2.182-.128-.731-.274-2-.454-.537.1-1.92-.13-1.975.149a2.179,2.179,0,0,1-.989-.274c-1.137.05-5.276-.31-4.023.073l.288.037c-.055,0-.118,0-.185,0h0c-3.719.037-7.676-.663-11.356-.783l.012-.092c-2.2-.036-4.882-.257-6.46-.156-.648-.042-1.519-.273-1.234-.365a27.328,27.328,0,0,1-4.285-.254c1.7-.061-.572-.183,1.734-.014a24.423,24.423,0,0,0-5.011-.274c.811-.2-1.62-.4-2.66-.39l1.515.263c-1.166-.034-2.182-.115-3.215-.2l.578-.284c-4.433-.648-8.076.182-11.43-.664-1.192.151,2.411.3,1.341.5-2.047-.164-4.156-.745-4.8-.784-2.8-.341-2.647.308-5.579.016.37.135.707.458-1.5.433-2.049-.162-2.494-.623-1.194-.636.493.018.728.068.705.106.665,0,1.538,0,.732-.169l-.272.1c-1.011-.176-3.835-.33-3.161-.476-1.556.016-.674.146.471.273-2.622-.317-4.11-.257-6.813-.505.427.084.817.238.388.214-3.966-.349-1.762.122-4.457.029-1.52-.253.571-.381-2.147-.381-1.649-.2-.335-.318.328-.375a41.436,41.436,0,0,1-6.015-.5l1.306-.024c-.781.013-1.418-.021-2.066-.057l.73.266c-.761-.079-1.408-.115-1.389-.209-.8.107.583.409-.99.529-1.012-.169-3.107-.041-3.443-.36,3.2.271-.338-.32,2.375-.224a16.329,16.329,0,0,1-1.926-.109c-.113-.039.111-.055.321-.062-3.05-.43-1.426.265-4.6.091.412-.149-.719-.36-1.239-.352,1.279.071.6.315-.584.383a24.073,24.073,0,0,0-3.283-.091l1.214.125a13.531,13.531,0,0,1-2.861.05c-.114-.138,1.294-.022.79-.107-1.591.215-3.545-.5-5.753-.412-1.012-.169-.083-.323-.973-.448-2.474.091-2.656-.361-5.255-.3.735.263.868.213-.966.351l4.265.037-2.749.2c1.285.063,2.719-.018,3.486.057-1.31.125-1.174.074-.568.292-1.741-.422-3.495.037-5.516-.289l.089-.56c-3.043-.393-5.442.035-9.4-.292l1.271.157a28.771,28.771,0,0,1-3.74-.052c.128-.183-.672-.289-1.215-.43.06.143-2.9-.149-3.281.211l-1.759-.331c-3.2-.252-3.681.365-6.757.157.937-.16-.457-.36,1.613-.409a6.173,6.173,0,0,0-1.974,0c-.6-.146-2.862.12-3.8-.1a4.551,4.551,0,0,1-1.741.184c-.124-.044.009-.094.009-.094-.009.091-1.813.05-.813.3-3.143-.717-8.856-.316-11.593-.933-2.247-.026-4.953-.075-6.991-.145.133-.05.01-.092.395-.058-2.8-.289-1.75.471-4.94.146-1.622-.37,1.705-.1.691-.253-.419-.637-3.864-.07-6-.52l.523-.016c-1.637-.276-4.023.073-6.709-.08,0,0,.132-.05.019-.092-1.85.234-5.334.219-7.924.221.814-.216,1.18-.09.7-.353-1.161,0,.325.408-1.992.4a10.411,10.411,0,0,1-2.625-.6l2.184.06c-1.106-.378-2.826-.086-3.974-.184l.152-.144c-3.347-.065-3.407.307-7,.157l.367.127c-1.977.3-1.64-.266-3.609-.057l-.58-.4c-1.3.048-4.554.21-6.881.2,1.326-.234,4.051-.284,5.741-.391a39.4,39.4,0,0,0-5.045.04,10.427,10.427,0,0,1,1.685-.013,34.514,34.514,0,0,1-6.226.223c.477-.714-6.669-.417-8.51-1.023-4.54.143-8.987-.367-14.268-.472,1.857.622-1.541-.026-1.233.565a10.425,10.425,0,0,1-1.808-.06l-3.717-.453c-.879-.195,1.173-.1,1.063-.229-2.691-.12-1.123-.279-2.9-.484.359.218-.944.273-2.477.149l2.154.33c-3.771.206-3.239-.581-7.04-.38l1.2-.149c-1.949.047-7.18-.2-9.1.233-.343-.074-.794-.243.064-.267-4.651-.171-10.367.272-13.975-.1l.356-.134a11.645,11.645,0,0,1-2.6.068c.057-.059.352-.135-.049-.153a23.546,23.546,0,0,1-3.459.091l.986-.139c-4.534-.286-6.972.24-10.778.254.018-.417-3.55-.641-5.331-.733l.063-.06c-5.283-.133-8.982.209-13.878.3-3.03-.5-10.286-.351-15.164-.682.745.088-.126.325-1,.354-1.144-.1-3.17.242-2.984-.141l.409.013c-.859-.388-3.215-.335-5.053-.359l-.309.5c-4.8-.777-12.6.151-15.22-.53-1.162.115-2.6.1-3.751.215l.065-.269c-3.215-.1-4.82-.149-8.795-.122l.812-.185c-2.242-.039-2.837.753-4.9.749l-.62-.408A116.9,116.9,0,0,0,142.2,7.349c.064-.06.179-.175.813-.19-1.841-.016-7.121-.3-6.454.26-.044-.361-4.035-.049-6.148.1l.33-.265a19.059,19.059,0,0,1-4.331.513c-.59-.037-.516-.214.267-.143-1.965-.146-1.532.247-3.915.1l.888-.169a9.47,9.47,0,0,0-2.976.261,13.484,13.484,0,0,1-4.135-.321,6.744,6.744,0,0,1-2.573.264c-.16-.091.274-.146.492-.172-3.382-.193-5.029.318-7.355.059-.048-.088-.2-.132-.393-.158,2.687,0,4.851.007,4.648.026,0-.245-2.17-.282-.444-.625a48.17,48.17,0,0,1-6.837.492A1.439,1.439,0,0,1,103.8,7.3l.219-.028a8.719,8.719,0,0,0-1.338.044c-.675-.039-1.1-.068-1.752-.07a18.82,18.82,0,0,0-3.571-.107c.09.268-1.327.229,0,.446-.172-.019.2-.032.924-.045.162-.01.354-.013.461-.029-.021.006-.047.014-.074.024.711-.008,1.637-.016,2.69-.028a9.673,9.673,0,0,1-2.944.111c-.556.175-1.166.354-1.51.438-1.482-.37-4.337-.563-4.736-.792-3.3.161-7.784.122-9.859.633a2.8,2.8,0,0,1-1.432-.219c.542-.052,1.187-.047,1.48-.12-1.878.134-5.565.066-6.012.42-2.368-.149,1.329-.333-1.924-.256l.439-.112c-6.4-.5-10.4.995-17.5.339a2.955,2.955,0,0,1,.839.115c-8.092-.232-16.666.429-24.653.047a14.71,14.71,0,0,0-3.9.356l-.5-.281L26.8,8.553c-3.353.3-5.824-.616-10.067-.09l.551.185c-1.527-.013-4.833.19-4.581-.038a2.133,2.133,0,0,1-1.1.117l-.049-.149-3.745.316c-2.908-.063.445-.605-3.8-.569-1.576.082-4.482.508-3.888.6.637,0,1.628.069,1.678.22l-1.44.1c-.254.448-1.354.92,2.191,1.177l2.461-.31.8.2-2.075.045a7.514,7.514,0,0,0,2.758-.143,2.7,2.7,0,0,0,1.037.223l2.414-.463c.3.169-1.08.362.547.434,1.13-.216-1.095-.374.781-.533,1.183.185.841.354,2.223.161.2.11-.1.188-.644.247a35.268,35.268,0,0,0,3.894-.354c1.233.229,4.16-.13,4.045.292a22.274,22.274,0,0,1,3.3-.4c-2.061.536,4.238-.036,3.7.513,1.524-.477,5.526-.287,8.234-.581a2.268,2.268,0,0,1-.688.1,27.9,27.9,0,0,1,2.954.218c.191-.375,2.567-.484,3.846-.726,1.874.343-1.131.45-.54.791-.1-.3,3.247-.333,2.607-.58a5.626,5.626,0,0,1,1.975.4c.246-.469,1.331-.091,2.514-.388,2.073.211.538.433,2.811.269,1.083.133-.938.317-.938.317M104.65,9.031v.005l-1.117.019c.232-.006.555-.011,1.117-.024m4.546-.018-1.972,0c-.16-.091.013-.188.47-.185-.248.063.823.114,1.5.19m-9.62-1.831a2.377,2.377,0,0,1,1.06.066c-.34.01-.737.023-1.259.036l-.085.034a.766.766,0,0,1,.284-.136"/><path d="M98.282,7.538c-.1.006-.161.018-.3.021l.43.059c.087-.03.176-.059.255-.085l-.388.005"/><path d="M510.164,21.025l-.1-.012a1.1,1.1,0,0,1,.2.051.9.9,0,0,1-.1-.039"/><path d="M171.963,9.839l-.006-.068-.4.056Z"/><path d="M535.085,23.638a1.1,1.1,0,0,0,.323.092,1.394,1.394,0,0,0-.323-.092"/><path d="M545.869,24.471l1.519.2c-.656-.1-1.136-.162-1.519-.2"/><path d="M554.154,25.2a.386.386,0,0,0,.171-.1l-.016,0Z"/><path d="M422.18,17.292l-.321,0c-.754.012-.242.019.321,0"/><path d="M461.5,18.813c-.42.024-.833.047-1.27.052.7.062,1.241.1,1.27-.052"/><path d="M378.282,15.509l0,0-.271-.013Z"/><path d="M458.4,18.753a12.3,12.3,0,0,0,1.826.113c-.572-.052-1.246-.12-1.826-.113"/><path d="M590.081,28.063l.4.042c-.005-.018.02-.03.051-.039Z"/><path d="M590.53,28.066l.446,0a1.572,1.572,0,0,0-.446,0"/><path d="M591.915,28.074l-.939,0a3.432,3.432,0,0,0,.939,0"/><path d="M579.115,27.085l-.133.087a.165.165,0,0,0,.133-.087"/><path d="M575.778,26.853c.794.084,1.98.362,3.095.388l.109-.069c-.533.1-2.436-.424-3.2-.319"/><path d="M561.946,24.575l2.79.289c-.481-.141-1.113-.33.16-.256-3.5-.58.71.282-2.95-.033"/><path d="M553.286,23.8c1.506.06-.007-.151.077-.2-.96.026-1.192.033-.077.2"/><path d="M490.605,19.532l.167-.234c-1.162-.041-.017.094-.167.234"/><path d="M478.54,20.067l1.119.218.55-.192Z"/><path d="M471.563,17.912l.508-.005-1.939-.026Z"/><path d="M366.171,12.642l.338.315c.787-.023.965-.353-.338-.315"/><path d="M320.638,11.214a7.123,7.123,0,0,0-2.562-.187c1.023.056,2.039.208,2.562.187"/><path d="M184.068,7.541l.918-.092-1.728.068Z"/></svg><svg class="fs fs-r" aria-hidden="true" viewBox="584 0 26.05 910.25" preserveAspectRatio="none" fill="currentColor"><path d="M601.237,910.031c.089.47.271.2.216-1.1l-.329-.92Z"/><path d="M601.7,901.261c-.175-1.529-.469-3.292-.745-2.3.326,1.513.2,1.882.589,3.509.054,1.3-.07,2.276-.19,2.058a23.553,23.553,0,0,0,.169,2.724,27.359,27.359,0,0,0-.034-6.088c.062-.482.151-.016.211.093"/><path d="M600.39,773.933l-.026.821c.018-.224.025-.505.026-.821"/><path d="M599.446,695.045a3.131,3.131,0,0,0,.08.881c-.029-.557-.054-1.015-.08-.881"/><path d="M599.6,681.571c0,.289-.007.532-.01.794a4.2,4.2,0,0,0,.01-.794"/><path d="M600.39,773.933l.068-2.109a9.21,9.21,0,0,0-.068,2.109"/><path d="M600.688,883.715c.022.441.056.808.1,1.143-.016-.362-.032-.712-.048-1.074a.318.318,0,0,1-.051-.069"/><path d="M601.138,808.706l.01.641a5.237,5.237,0,0,0,.136.53Z"/><path d="M601.564,835.393a1.641,1.641,0,0,0-.389-1.04,5.06,5.06,0,0,1,.2,1.314c.051.009.111-.071.186-.274"/><path d="M601.691,877.718l.048.75c-.013-.2-.034-.523-.048-.75"/><path d="M600.925,789.6a.593.593,0,0,0,.093-.245c-.034,0-.065.1-.093.245"/><path d="M588.346,43.169c.019.021.031-.009.048,0-.03-.155-.049-.2-.048,0"/><path d="M589.237,12.215l.021.429c.051.045.1.091.151.09Z"/><path d="M599.6,656.917c0,.048,0,.065,0,.109.04.648.03.281,0-.109"/><path d="M596.2,430.636c-.2,2.567-.367-4.167-.579-.3.1-.361.468,3.5.579.3"/><path d="M600.713,883.023c-.006-.36-.012-.727-.018-1.094,0,.5,0,.834.018,1.094"/><path d="M595.62,430.332h0l-.019.4c.008-.164.013-.257.021-.4"/><path d="M598.634,600.125a3.1,3.1,0,0,0-.109.581c.027-.02.059-.151.109-.581"/><path d="M598.851,642.441l.021-1.047c-.018.415-.022.752-.021,1.047"/><path d="M597.945,578.162a13.053,13.053,0,0,0,0-1.54c-.013.072-.021.144-.031.236a6.415,6.415,0,0,1,.031,1.3"/><path d="M597.619,555.3c-.014.122-.032.282-.048.423.008.226.017.491.025.724Z"/><path d="M589.458,112.659a5.79,5.79,0,0,1,.227-1.06c-.187.356-.3-3-.227,1.06"/><path d="M600.839,883.7a1.72,1.72,0,0,1-.125-.678c.008.263.017.514.025.76.041.066.079.08.1-.082"/><path d="M595.815,577.262l-.012-3.633c-.011,1.016-.006,2.336.012,3.633"/><path d="M591.818,276.7l-.044-.833a5.549,5.549,0,0,0,.044.833"/><path d="M595.611,562.848c.085-.65.131-1.338.156-2.048a3.2,3.2,0,0,0-.075-.421Z"/><path d="M589.688,111.592l0,.008,0-.008"/><path d="M588.712,87.672c.041,3.462.368,1.621.581,2.352.158,4.131-.233,1.916-.393,3.325.13,2.578.481,4.552.495,6.476-.056.145-.072.519-.151.082.319,2.723.128,8.1.525,11.269a1.77,1.77,0,0,1-.081.416c.169-.517.347-.6.477-.5a16.083,16.083,0,0,1,.041,3.464,5.264,5.264,0,0,0-.179-1.474l.123,1.625c-.311,1.468-.146-2.218-.391-2.215.152,3.17.479,6.861.42,9.292-.317.512-.19-5.68-.432-2.434l.071-3.761c-.471,2.88,0-2.285-.507.362-.024,4.949.244,5.532.219,10.468.2,1.109.261-.371.457.738.423,7.01-.737,5.533-.232,10.684a15.422,15.422,0,0,1,.487,5.518l-.384-1.246c.032,4.79.566,2.726.39,7.746-.157-.889-.175-3.762-.208-3.037-.244,3.254.24,2.3.276,4.794l-.318.522c.18,5.1.378,10.714.577,16.36-.1-.311-.217-1.278-.3.045.263,7.121.175,15.206.08,22.08l.317,2.621c.006.611-.11,1.135-.174.474-.068,2.68.18.137.308,1.422.041,1.523-.132,2.015-.23,1.05.3,4.723.7,13.454.472,18.437l-.1-.97c-.059,3.879.636,4.367.425,7.966l-.059-.689c0,8.416.386,17.711.054,24.137.42,1.215-.063,8.33.508,8.863-.211,4.809-.331,3.434-.423,10.2,0,1.807.39,2.688.48,4.921l-.293.059.351,3.029-.329,1.619.1,2.1c.006-.835.107-1.776.194-1.651a46.779,46.779,0,0,1-.242,8.066l.359,7.74a15.949,15.949,0,0,1-.27-2.49c.359,4.129-.3.755.029,4.539.06-.509.18.272.24.357-.151,1.891-.092,6.189.028,9.369l-.211-.608c.03,5.745.269,12.108.356,18.555.062-2.314.421-1.787.481.1l-.3.76c.209,1.218.089-1.976.359.526,0,2.409-.33,1.624-.451.243l.149,2.926c-.09.173-.149-.513-.27-.69.21,1.2-.24,5.058.12,6.787l-.091.166c.089,6.445.237,9.366.327,14.616.27.1.24,2.152.479,3.713-.031,3.859-.182,8.144-.093,12.792.18,3.265.241.951.421,2.417-.241.244-.153,4.886-.362,2.48.118,5.579.149,7.126.448,14.178.089-.767.12-1.629.21-1.183a7.755,7.755,0,0,1-.181,2.732l-.03-.337c.478,7.914-.454,18.289.144,24.588l-.03-.353.358,6.536c0,3.009-.209-1.8-.329.427.508,7.048.1,11.147.453,16.952-.658,4.508.276,15.957-.1,22.034l.165-.353a13.862,13.862,0,0,1-.093,3.056c.13-.166.128-1.705.235-.731.392,13.287.139,27.433.179,41.06.025,4.984.919,2.816.6,9.1l-.34-1.779c.52,10.051.278,20.563.738,30.4a7.125,7.125,0,0,1-.189-1.562,41.439,41.439,0,0,0,.286,7.722c0,1.534-.164.358-.246,1.3-.106,2.088.366,5.231.154,6.343-.034.189-.082-.585-.106-.967.131,1.358.062,6.333.308,5.028-.074,3.7.217,7.067.1,10.016.323,1.918-.052,6.327.374,6.931-.435-.258-.256,6.483-.02,8.817-.142-.781-.107,2.033-.3,1.12.043,2.665.158,5.108.373,4.64-.447,4.919.556,9.867-.067,12.642.344,7.916.6,15.243.807,22.365-.434-.251-.154-7.874-.6-7.562.273,6.756.7,10.649.688,17.353-.034,1.736-.2-.983-.282-1.568.273,6.75.146,13.056.465,19.061a7.969,7.969,0,0,1-.135-1.276c.031,1.184-.024,2.755.17,2.618l-.07-1.153c.258-1.9.66,4.693.813,4.9-.589-2-.057,5.937-.811,2.754.048.779.155,1.755.283,1.575-.022,1.156-.093,1.525-.258.354.166,4.24.353,2.73.4,6.573-.1-.013-.143-.788-.26-1.183a52.72,52.72,0,0,1,.391,7.143c-.06-.2-.129.183-.141-.785.107,5.576.626,9.5.535,15.619-.438-1.8-.107,2.083-.458,2.412l.152,3.289.155-1.323c.034,2.882.33,5.425.248,7.9l-.177-2.139.144,5.4.092-3.059c.225,2.914.447-.319.4,3.519-.047-.779.036,2.883-.153,4.387v-.009a37.5,37.5,0,0,1,.216,5.021c-.106.555-.4-.44-.471-.078.317,1.4.178,6.747.52,8.524-.083-.593-.27-.621-.3-.425l.258,1.177c-.058,1.336-.093,1.532-.245,1.317.012,4.016.434-1.282.306,3.487-.024-.374-.058-.2-.106-.974-.034,4.789.285,9.246.228,13.646-.341,1.3-.142-3.841-.424-2.352.155,6.341.616,13.126.618,19.264l.023-1.144c.519.843-.185,4.573.1,7.673-.049-.759-.3-.992-.236-.787-.022,4.2.246,8.59.495,14.956l-.141-.787c-.081,2.478.025,6.523,0,9.2.141.792.142,2.323.318,1.39-.624,8.26.619,15.73.106,23.058-.014-.875-.143-2.085-.134-1.388l.208,6.232a8.634,8.634,0,0,0,.275-2.131,31.755,31.755,0,0,1,.29,4.09c-.186-2.8-.354.03-.46,1.242.065-.2.146.21.213.107-.347,3.262.451.539.25,4.989l-.119-.233c.083,1.663.257,3.194.25,4.989-.245.748-.144-1.77-.356-1.881.05,2.52.554,4.967.332,7.252-.087-1.07-.11-2.61-.2-3.679a32.833,32.833,0,0,0-.206,4.622l0-.182-.075,4.27.066-1.088c.71,3.144.212,6.421.708,10.663-.471-4.124-.248-.679-.542-.991-.065,1.086-.131,2.737-.219,2.268.261,2.005-.136,3.355.245,6.184-.091.129.021,2.149-.219,1.7.11,2.61.153-.619.273-.4.375,4.019-.252,9.465.266,15.248.25,4.989.578,5.908.8,10.538-.126,1.566-.357-1.275-.357-1.275a63.394,63.394,0,0,0,.091,6.8c-.088-.48-.15.017-.244.743.051,1.907.357,1.271.255,3.788a13.08,13.08,0,0,1-.4-1.9c.145,2.245.289,4.467.439,6.79-.153.62-.266-1.4-.383-2.219a66.708,66.708,0,0,0,.511,7.578l.068-1.679c.026.953-.214.493-.271-.209a7.344,7.344,0,0,1,.135-3.362l.083,1.656c.522-1.71-.182-6.655-.2-9.991l.417,1.385-.378-3.417c.093-.729.308-1.23.39.416.163-2.394-.171-2.115.019-4.173.031-.227.051-.124.07.085l-.151-2.335c.09.457.274-.392.237,1.044.17-4.2-.393-6.759-.115-8.343l.03.35c-.217-5.817-.3-.558-.7-4.918l.678-2.948-.3-.568c0-.6.008-1.788.127-1.57-.231-2.232-.121.382-.328-.912.225-2.893-.237-7.966.218-8.624-.236-1.034-.131,2.766-.329-.316.487-.887-.136-3.566.055-6.208.27.806.169,3.309.361.665-.458-1.587.023-5.142-.092-7.368-.348-.1-.213-4.839-.381-8.574.119.235.09-7.034.167-10.511l.059.1c-.36-.668-.344-4.255-.454-6.864.212.1.3.568.415,1.98l-.036-2.454a18.607,18.607,0,0,1-.254-2.933l.271.613c-.061-3.266-.4-6.573-.286-10.779-.248-.233-.633,3.353-.859-1.089.129-.167.353-.335.424.828a17.812,17.812,0,0,1-.084-2.125l.248,1.772c.07-1.916-.2-1-.2-2.529.189.028.118-1.135.271-.917.024.39-.059,1.336.023,1.921a37.561,37.561,0,0,1,.225-4.5c-.105.152-.254,0-.3-1.26-.06-3.266.21-1.121.281-3.028-.143-.789-.037-2.875-.319-2.926a4.578,4.578,0,0,1,.188-1.5c-.148-1.689-.147-7.9-.42-5.987l-.014.434c-.005-.081-.01-.177-.016-.276v0c-.359-5.537,0-11.513-.2-17.009l.1.007c-.154-3.28-.167-7.3-.4-9.644-.014-.971.14-2.294.257-1.88a58.593,58.593,0,0,1-.111-6.414,8.967,8.967,0,0,1,.157,2.583,55.511,55.511,0,0,0-.132-7.5c.259,1.188.269-2.459.176-4.007l-.141,2.286c-.06-1.741-.06-3.265-.061-4.813l.329.832c.292-6.676-.828-12.021-.253-17.108-.247-1.761-.105,3.625-.387,2.051,0-3.069.41-6.273.4-7.234.117-4.2-.519-3.915-.461-8.315-.105.564-.4,1.1-.553-2.186,0-3.072.421-3.781.54-1.844.02.737-.011,1.092-.05,1.062.055.991.122,2.292.228,1.075l-.119-.4c.094-1.525.022-5.749.222-4.76-.141-2.319-.2-.989-.234.73.108-3.941-.083-6.153-.03-10.208-.053.645-.178,1.241-.186.6.056-5.948-.252-2.615-.358-6.643.14-2.292.424.814.222-3.24.081-2.478.293-.528.4.455-.271-3.692.046-6.906.056-9.017l.119,1.945c-.071-1.164-.083-2.117-.1-3.087l-.211,1.114a9.467,9.467,0,0,1,.1-2.091c-.165-1.175-.364.907-.6-1.427.094-1.525-.189-4.638.1-5.168-.034,4.793.295-.534.4,3.521-.047-.782-.059-1.736-.036-2.883.031-.172.065.161.086.474.2-4.589-.369-2.1-.43-6.855.178.6.306-1.106.259-1.881.024,1.915-.27.92-.424-.835.088-3.049-.145-3.31-.153-4.906l-.036,1.822a30.419,30.419,0,0,1-.261-4.261c.13-.184.118,1.927.166,1.168-.332-2.354.233-5.333-.015-8.618.094-1.525.317-.152.376-1.491-.272-3.683.175-3.995-.061-7.866-.212,1.119-.154,1.314-.414-1.41l.25,6.365-.389-4.082c.024,1.922.2,4.054.178,5.206-.213-1.945-.154-1.746-.33-.823.3-2.635-.272-5.211-.085-8.254l.566.085c.186-4.574-.405-8.116-.347-14.053l-.071,1.909c-.235-.793-.083-3.664-.2-5.584.191.176.243-1.026.348-1.848-.138.1-.049-4.344-.433-4.878l.211-2.653c.034-4.793-.614-5.461-.615-10.068.224,1.385.328-.711.518,2.373a13.736,13.736,0,0,0-.135-2.944c.105-.9-.315-4.261-.156-5.678a9.891,9.891,0,0,1-.3-2.583c.036-.189.093.006.093.006-.093-.006-.165-2.7-.352-1.19.521-4.745-.23-13.24.217-17.372-.111-3.356-.229-7.4-.286-10.445.059.194.094.008.083.585.116-4.206-.578-2.577-.45-7.363.27-2.447.2,2.538.295,1.013.61-.672-.167-5.771.15-8.995l.047.779c.176-2.463-.319-6-.332-10.02,0,0,.058.2.094.022-.355-2.744-.533-7.947-.676-11.813.26,1.2.153,1.755.389,1.018-.059-1.733-.388.513-.506-2.946a22.4,22.4,0,0,1,.456-3.959l.06,3.263c.317-1.677-.071-4.224-.036-5.945l.151.218c-.119-5-.495-5.065-.544-10.442l-.1.558c-.414-2.933.173-2.466-.144-5.393l.364-.892c-.118-1.937-.46-6.785-.58-10.26.307,1.966.507,6.031.709,8.546-.024-1.922-.12-6.53-.32-7.528a22.571,22.571,0,0,1,.106,2.514,76.619,76.619,0,0,1-.567-9.282c.74.668.043-9.983.571-12.768-.366-6.77-.075-13.439-.23-21.33-.528,2.807-.049-2.3-.625-1.811a23.407,23.407,0,0,1-.028-2.7l.269-5.575c.152-1.323.154,1.746.282,1.575-.012-4.025.224-1.692.341-4.357-.2.549-.319-1.395-.271-3.69l-.224,3.234c-.39-5.62.421-4.868.033-10.533l.209,1.79c-.149-2.907-.148-10.731-.657-13.576.06-.515.21-1.2.27.082-.028-6.953-.718-15.468-.5-20.875l.15.525a25.715,25.715,0,0,1-.18-3.88c.061.083.15.521.15-.08-.059-.686-.3-3.442-.24-5.162l.182,1.467c.091-6.784-.539-10.4-.717-16.087.42.009.481-5.329.512-7.993l.06.092c-.059-7.9-.538-13.408-.806-20.718.392-4.545-.026-15.378.126-22.677-.06,1.117-.33-.177-.391-1.473.062-1.713-.358-4.728.031-4.462v.61c.36-1.295.21-4.812.181-7.559l-.51-.446c.631-7.2-.536-18.823.065-22.754-.15-1.732-.179-3.88-.33-5.6l.272.089c0-4.806,0-7.205-.147-13.142l.21,1.208c-.03-3.35-.839-4.219-.9-7.308l.39-.936c-.089-5.843.182-11.763-.266-17.532.061.094.18.264.21,1.21-.029-2.751.122-10.644-.417-9.637.359-.074-.051-6.03-.254-9.184l.273.487a41.878,41.878,0,0,1-.619-6.461c.022-.882.2-.775.151.4.1-2.94-.284-2.286-.193-5.849l.188,1.324a21.012,21.012,0,0,0-.331-4.442,29.6,29.6,0,0,1,.22-6.184,14.81,14.81,0,0,1-.328-3.84c.088-.241.153.406.185.732.11-5.056-.415-7.51-.2-10.989a1.028,1.028,0,0,0,.15-.589c.051,4.014.082,7.248.058,6.945.245,0,.243-3.247.618-.672-.222-2.6-.687-7.046-.616-10.209a2.928,2.928,0,0,1,.079-.419l.032.327a19.566,19.566,0,0,0-.068-2c.026-1.01.047-1.651.037-2.62a41.859,41.859,0,0,0,.044-5.337c-.267.137-.254-1.98-.447.006a6.137,6.137,0,0,1,.063,1.38c.011.243.019.53.037.689-.007-.031-.016-.069-.025-.11.02,1.062.046,2.447.075,4.02a21.643,21.643,0,0,1-.164-4.4c-.185-.828-.375-1.738-.465-2.252.343-2.218.485-6.486.707-7.083-.221-4.936-.264-11.631-.812-14.728a6.048,6.048,0,0,1,.193-2.142c.062.81.068,1.774.147,2.211-.169-2.8-.168-8.315-.53-8.98.109-3.54.353,1.984.226-2.877l.117.655c.428-9.571-1.119-15.535-.546-26.148a6.462,6.462,0,0,1-.106,1.254c.147-12.092-.652-24.9-.315-36.84a32.5,32.5,0,0,0-.377-5.823l.278-.738-.382-3.534c-.315-5.013.584-8.7.034-15.042l-.183.822c.005-2.282-.217-7.224.012-6.846a4.689,4.689,0,0,1-.124-1.638l.15-.072-.338-5.6c.048-4.346.608.671.548-5.668-.091-2.356-.534-6.7-.622-5.818a8.65,8.65,0,0,1-.21,2.505l-.109-2.155c-.45-.384-.929-2.035-1.164,3.26l.324,3.682-.2,1.191-.058-3.1a16.733,16.733,0,0,0,.159,4.123,5.68,5.68,0,0,0-.216,1.548l.476,3.613c-.168.441-.368-1.618-.43.812.221,1.693.367-1.631.536,1.174a9.433,9.433,0,0,0-.147,3.321c-.11.292-.189-.145-.251-.965.163,1.841.127,4.875.376,5.823-.223,1.841.153,6.22-.27,6.044a49.375,49.375,0,0,1,.418,4.933c-.548-3.085.06,6.335-.492,5.525.485,2.282.318,8.263.627,12.312a5.016,5.016,0,0,1-.1-1.028c-.006,2.282-.133,2.947-.2,4.414.378.287.514,3.839.772,5.75-.321,2.8-.463-1.692-.8-.809.3-.145.371,4.854.61,3.9a11.908,11.908,0,0,1-.377,2.95c.473.368.108,1.99.42,3.759-.187,3.1-.427.8-.236,4.2-.121,1.619-.329-1.4-.329-1.4m1.953,80.839h-.006c-.016-.7-.03-1.289-.039-1.668.01.347.022.829.045,1.668m.1,6.795c-.009-.827-.02-1.857-.031-2.947.089-.24.188.017.193.7a13.028,13.028,0,0,0-.162,2.247m1.656-14.4a5.113,5.113,0,0,1-.047,1.584c-.016-.508-.035-1.1-.059-1.88l-.035-.127a1.392,1.392,0,0,1,.141.423"/><path d="M592.041,158.979c-.009-.155-.014-.241-.026-.443-.017.22-.034.43-.051.642.031.131.062.264.089.38,0-.195-.008-.4-.012-.579"/><path d="M600.359,774.9l.005-.144a2.459,2.459,0,0,1-.035.3c.012-.1.02-.1.03-.158"/><path d="M591.579,269.134l.068-.011-.068-.593Z"/><path d="M599.968,812.332a2.333,2.333,0,0,0-.062.492,2.923,2.923,0,0,0,.062-.492"/><path d="M600.137,828.5l-.063,2.287c.04-.99.056-1.711.063-2.287"/><path d="M600.18,840.928a.59.59,0,0,0,.119.242v-.025Z"/><path d="M597.068,643.323c-.007-.167-.013-.332-.019-.479-.068-1.125-.036-.36.019.479"/><path d="M598.527,702.12c-.057-.623-.114-1.238-.154-1.889-.005,1.047,0,1.861.154,1.889"/><path d="M595.816,577.66c0,.007,0,0,.005.007,0-.141,0-.265-.006-.4Z"/><path d="M598.339,697.5a27.306,27.306,0,0,0,.034,2.734c.006-.858.019-1.869-.034-2.734"/><path d="M600.82,894.8l0,.6c.018-.01.033.025.044.07Z"/><path d="M600.862,895.466l.041.665a3.5,3.5,0,0,0-.041-.665"/><path d="M600.99,897.529l-.087-1.4a7.625,7.625,0,0,0,.087,1.4"/><path d="M600.711,878.342l-.1-.187c.022.1.054.168.1.187"/><path d="M600.612,873.343c-.005,1.193-.165,2.995-.081,4.658l.08.154c-.156-.78.181-3.682,0-4.812"/><path d="M601.52,852.457l-.018,4.19c.093-.733.219-1.7.27.207.235-5.286-.216,1.093-.252-4.4"/><path d="M601.486,839.464c.08,2.25.15-.028.211.09-.115-1.427-.144-1.772-.211-.09"/><path d="M600.159,745.584l.247.223c-.059-1.735-.094-.015-.247-.223"/><path d="M598.643,727.656l-.128,1.691.235.8Z"/><path d="M600.232,717.03l.046.757-.13-2.893Z"/><path d="M597.914,559.36l-.293.529c.07,1.172.412,1.413.293-.529"/><path d="M596.645,491.3a15.829,15.829,0,0,0,.045-3.837c0,1.53-.1,3.058-.045,3.837"/><path d="M594.246,287.152l.12,1.368-.12-2.579Z"/></svg><svg class="fs fs-b" aria-hidden="true" viewBox="0 880 610.05 30.25" preserveAspectRatio="none" fill="currentColor"><path d="M24.214,888.78c-.307.087-.13.27.72.221l.6-.325Z"/><path d="M29.944,889.282c1-.168,2.147-.454,1.495-.734-.986.318-1.227.194-2.288.571-.851.05-1.487-.079-1.345-.2a10.073,10.073,0,0,0-1.778.155A11.7,11.7,0,0,0,30,889.071c.316.065.012.152-.059.211"/><path d="M113.1,888.565l-.536-.03a4.691,4.691,0,0,0,.536.03"/><path d="M164.617,887.99a1.36,1.36,0,0,0-.575.076c.364-.026.663-.05.575-.076"/><path d="M173.418,888.21l-.519-.014a1.787,1.787,0,0,0,.519.014"/><path d="M113.1,888.565l1.378.079c.094-.1-.707-.066-1.378-.079"/><path d="M41.4,888.353a6.161,6.161,0,0,0-.746.094l.7-.044a.282.282,0,0,1,.045-.05"/><path d="M90.392,889.152l-.418.007a2.488,2.488,0,0,0-.346.133Z"/><path d="M72.964,889.453c.394.006.527-.264.677-.384a2.275,2.275,0,0,1-.857.2c-.006.051.047.111.18.187"/><path d="M45.321,889.383l-.49.044.49-.044"/><path d="M102.867,889.028a.331.331,0,0,0,.16.094c0-.034-.063-.065-.16-.094"/><path d="M589.972,898.931c-.016.017,0,.032,0,.048.1-.017.137-.032,0-.048"/><path d="M609.905,902.515l-.28-.017a.325.325,0,0,0-.078.142Z"/><path d="M189.52,888.32l-.072,0c-.423.037-.183.028.072,0"/><path d="M337.274,886.726c-1.672-.25,2.726-.292.208-.573.234.106-2.293.4-.208.573"/><path d="M41.851,888.381l.714-.013c-.325,0-.545,0-.714.013"/><path d="M337.482,886.153v0l-.26-.027.26.029"/><path d="M226.607,887.619a1.453,1.453,0,0,0-.38-.112c.013.027.1.06.38.112"/><path d="M198.971,887.639l.684.026c-.271-.021-.491-.026-.684-.026"/><path d="M240.948,887.033a5.68,5.68,0,0,0,1.006.007,1.094,1.094,0,0,0-.155-.03,2.816,2.816,0,0,1-.851.023"/><path d="M255.88,886.823l-.276-.05-.473.021Z"/><path d="M544.776,894.55a2.829,2.829,0,0,1,.665.3c-.212-.211,1.981-.076-.665-.3"/><path d="M41.409,888.5a.788.788,0,0,1,.442-.122l-.5.022c-.043.04-.052.078.054.1"/><path d="M241.525,884.907l2.373.006c-.664-.017-1.526-.018-2.373-.006"/><path d="M437.849,887.233l.546-.008a2.477,2.477,0,0,0-.546.008"/><path d="M250.939,884.774a9.439,9.439,0,0,0,1.339.167,1.444,1.444,0,0,0,.274-.073Z"/><path d="M545.446,894.858l-.005,0,.005,0"/><path d="M561.074,895.683c-2.251-.233-1.091.238-1.588.392-2.7-.153-1.219-.375-2.116-.64-1.688-.063-3.006.139-4.256.009-.088-.066-.329-.11-.037-.156-1.8.114-5.269-.476-7.369-.318a.815.815,0,0,1-.262-.112c.319.207.354.39.274.511-1.01-.088-1.893.048-2.252-.217a2.326,2.326,0,0,0,.974-.068h-1.067c-.922-.419,1.454.02,1.477-.224-2.072-.091-4.5-.021-6.075-.251-.3-.351,3.708.21,1.623-.259l2.436.337c-1.824-.68,1.483.173-.186-.531-3.212-.373-3.617-.146-6.821-.518-.739.118.216.286-.523.4-4.594-.071-3.525-1.122-6.919-.981a6.825,6.825,0,0,1-3.631.1l.846-.3c-3.117-.284-1.824.384-5.071-.121.592-.1,2.461.073,1.993-.008-2.094-.456-1.514.089-3.141-.04l-.311-.35c-3.326-.212-7-.27-10.686-.5.211-.082.849-.133,0-.3-4.655-.175-9.907-.757-14.372-1.273l-1.73.156c-.4-.032-.729-.18-.3-.2-1.738-.225-.1.17-.949.224-1-.046-1.3-.247-.666-.289a89.52,89.52,0,0,1-12.036-.577l.638-.041c-2.521-.276-2.888.38-5.217-.022l.453-.023c-5.48-.443-11.559-.542-15.723-1.21-.818.351-5.425-.464-5.808.078-3.12-.441-2.217-.495-6.623-.911-1.177-.087-1.775.26-3.235.243l-.022-.295-1.994.2-1.037-.4-1.371.014c.544.042,1.152.184,1.065.265a20.117,20.117,0,0,1-5.245-.592l-5.066.022a6.976,6.976,0,0,1,1.638-.161c-2.711.179-.476-.332-2.961-.168.329.082-.187.167-.245.224a43.235,43.235,0,0,0-6.111-.363l.407-.188c-3.749-.194-7.911-.2-12.121-.367,1.507.152,1.147.49-.089.477l-.482-.329c-.8.161,1.285.166-.359.339-1.571-.1-1.045-.394-.138-.461l-1.916.035c-.109-.1.341-.129.462-.243-.791.163-3.29-.416-4.434-.118l-.1-.1c-4.21-.133-6.122-.086-9.551-.177-.075.266-1.414.164-2.442.35-2.516-.16-5.308-.43-8.345-.484-2.137.082-.629.212-1.592.348-.151-.248-3.184-.3-1.607-.436-3.646-.041-4.656-.084-9.269.042.5.109,1.06.162.767.24-.837.026-1.9-.136-1.779-.251l.221-.021c-5.179.284-11.93-.941-16.058-.466l.231-.022-4.276.22c-1.965-.064,1.181-.171-.272-.338-4.613.361-7.282-.143-11.08.1-2.934-.742-10.427-.006-14.392-.467l.229.17a5.937,5.937,0,0,1-1.995-.138c.107.132,1.112.154.475.245-8.683.2-17.922-.225-26.825-.317-3.256-.022-1.841.888-5.948.517l1.162-.325c-6.566.43-13.433.11-19.86.5a3.119,3.119,0,0,1,1.02-.178,17.738,17.738,0,0,0-5.044.236c-1-.01-.234-.167-.852-.254-1.364-.12-3.416.336-4.142.116-.124-.035.381-.079.63-.1-.886.123-4.136.025-3.283.279-2.415-.095-4.614.179-6.542.048-1.251.312-4.132-.085-4.525.339.167-.435-4.236-.29-5.759-.064.509-.138-1.328-.116-.733-.306-1.741.031-3.335.134-3.028.352-3.216-.471-6.442.509-8.258-.127-5.168.307-9.952.534-14.6.7.162-.433,5.142-.118,4.936-.567-4.411.242-6.952.648-11.33.608-1.134-.042.641-.2,1.022-.275-4.406.241-8.526.084-12.446.376a3.455,3.455,0,0,1,.832-.129c-.773.026-1.8-.037-1.709.158l.753-.065c1.239.267-3.062.638-3.2.79,1.3-.58-3.877-.084-1.8-.823-.508.044-1.145.146-1.027.275-.755-.027-1-.1-.233-.26-2.768.147-1.781.341-4.29.373.007-.095.513-.139.771-.254a22.688,22.688,0,0,1-4.663.357c.127-.059-.121-.13.512-.138-3.642.082-6.2.583-10.2.462,1.173-.428-1.361-.115-1.577-.469l-2.147.138.864.16c-1.882.022-3.541.3-5.161.212l1.4-.167-3.526.119,2,.106c-1.9.211.211.448-2.3.385.509-.043-1.882.023-2.866-.173h.006a16.069,16.069,0,0,1-3.278.193c-.364-.109.285-.4.048-.471-.914.311-4.406.146-5.564.481.386-.08.4-.268.276-.3l-.768.253c-.873-.065-1-.1-.861-.251-2.623-.007.839.44-2.276.29a5.9,5.9,0,0,1,.635-.1c-3.127-.056-6.037.242-8.911.164-.853-.346,2.508-.124,1.534-.412-4.141.125-8.569.554-12.578.528l.747.029c-.548.514-2.988-.207-5.011.061.495-.045.646-.29.513-.232-2.746-.042-5.61.206-9.766.426l.513-.138c-1.618-.093-4.26-.005-6.008-.039-.517.138-1.516.131-.906.311-5.4-.662-10.27.547-15.059,0,.571-.009,1.36-.133.906-.127l-4.07.179c.325.216.536.126,1.393.285a13.7,13.7,0,0,1-2.67.271c1.829-.173-.021-.354-.813-.466.133.066-.137.145-.069.212-2.132-.361-.35.449-3.257.227l.152-.118c-1.086.075-2.085.243-3.258.227-.489-.248,1.156-.136,1.227-.347-1.646.038-3.241.53-4.734.3.7-.082,1.7-.1,2.4-.178a14.16,14.16,0,0,0-3.019-.227l.118.005-2.789-.1.711.071c-2.05.7-4.192.182-6.961.658,2.691-.452.443-.245.645-.537-.71-.07-1.788-.144-1.482-.23-1.308.252-2.193-.152-4.038.216-.084-.092-1.4.011-1.111-.227-1.7.1.406.156.264.275-2.624.357-6.184-.3-9.958.2-3.257.227-3.855.55-6.878.75-1.024-.134.831-.352.831-.352a26.93,26.93,0,0,0-4.439.06c.313-.086-.012-.15-.486-.248-1.246.043-.828.351-2.473.238a5.962,5.962,0,0,1,1.239-.392c-1.467.107-2.914.3-4.433.408-.405-.156.914-.26,1.448-.373a28.733,28.733,0,0,0-4.947.475l1.1.076c-.622.022-.323-.216.135-.269,1.461-.223,2.112.058,2.2.15l-1.082.076c1.12.53,4.346-.151,6.525-.151l-.9.41,2.23-.362c.477.1.805.314-.27.389,1.565.173,1.381-.162,2.726.038.148.032.082.052-.055.07l1.524-.141c-.3.088.258.277-.68.233,2.742.189,4.412-.362,5.448-.076l-.229.028c3.8-.19.363-.3,3.209-.681l1.929.691.369-.3c.393.005,1.168.016,1.027.134,1.456-.22-.251-.123.593-.323,1.891.238,5.2-.2,5.634.258.674-.231-1.807-.145.205-.328.582.491,2.328-.119,4.055.085-.526.265-2.161.152-.433.357,1.034-.451,3.359.047,4.812-.058.063-.347,3.159-.19,5.6-.341-.153.119,4.594.123,6.866.216l-.066.059c.434-.357,2.777-.325,4.48-.422-.064.211-.369.3-1.291.4l1.6-.025a8.072,8.072,0,0,1,1.915-.239l-.4.268c2.133-.046,4.291-.371,7.038-.236.151-.247-2.193-.649.707-.855.11.131.22.355-.538.421a7.577,7.577,0,0,1,1.387-.074l-1.156.239c1.251.08.651-.2,1.651-.189-.017.189.741.124.6.276a9.225,9.225,0,0,0-1.254.014,16.212,16.212,0,0,1,2.943.245c-.1-.105,0-.253.821-.29,2.133-.045.734.216,1.979.3.515-.138,1.878-.022,1.91-.3a2.066,2.066,0,0,1,.983.195c1.1-.14,5.157-.11,3.908-.392l-.283-.016.18-.015h0c3.614-.332,7.519.051,11.108-.122l0,.094c2.142-.139,4.77-.133,6.3-.358.634-.009,1.5.151,1.23.267a25.011,25.011,0,0,1,4.188-.082c-1.645.188.57.137-1.686.145a23.7,23.7,0,0,0,4.9-.1c-.775.253,1.607.281,2.618.194l-1.494-.151c1.137-.052,2.132-.045,3.143-.039l-.542.326c4.362.323,7.847-.772,11.173-.174,1.149-.238-2.369-.122-1.342-.4,2,.013,4.1.439,4.727.431,2.747.136,2.554-.5,5.428-.423-.369-.108-.72-.4,1.425-.543,2.006.013,2.471.439,1.207.549-.481.016-.713-.017-.694-.055-.647.05-1.5.111-.7.223l.259-.118c1,.1,3.755.049,3.11.245,1.514-.13.645-.2-.478-.238,2.574.127,4.018-.054,6.667.018-.422-.056-.811-.184-.392-.188,3.885.083,1.706-.24,4.337-.328,1.5.151-.53.42,2.117.237,1.619.093.346.295-.295.4a39.229,39.229,0,0,1,5.889.1l-1.269.11c.759-.066,1.382-.073,2.016-.081l-.73-.217c.747.029,1.379.021,1.367.115.767-.159-.6-.368.929-.593,1,.1,3.028-.168,3.376.128-3.131-.057.35.3-2.3.384a15.456,15.456,0,0,1,1.883-.022c.112.032-.1.064-.309.084,3,.225,1.371-.36,4.474-.4-.391.175.725.311,1.23.267-1.25.015-.6-.274.543-.42a23.075,23.075,0,0,0,3.2-.13l-1.19-.044a12.98,12.98,0,0,1,2.782-.242c.12.131-1.259.11-.763.16,1.536-.32,3.485.258,5.629.026,1,.1.1.317.976.382,2.4-.254,2.61.2,5.137-.024-.732-.217-.859-.159.919-.407l-4.156.221,2.664-.37c-1.255.015-2.647.181-3.4.153,1.269-.2,1.139-.145.535-.326,1.723.317,3.4-.248,5.391-.046l-.053.565c2.989.207,5.3-.367,9.177-.281l-1.247-.08a27.467,27.467,0,0,1,3.646-.175c-.114.19.671.247,1.209.356-.068-.139,2.836-.028,3.183-.41l1.734.223c3.13.057,3.563-.588,6.572-.568-.9.218.466.332-1.547.508a5.924,5.924,0,0,0,1.922-.122c.589.109,2.781-.294,3.707-.129a4.372,4.372,0,0,1,1.686-.288c.124.036,0,.093,0,.093,0-.093,1.763-.152.775-.347,3.1.545,8.646-.163,11.347.306,2.191-.093,4.831-.187,6.82-.226-.127.058-.005.094-.382.079,2.747.14,1.681-.563,4.807-.4,1.6.285-1.657.185-.66.288.44.615,3.768-.131,5.874.208l-.508.042c1.608.193,3.917-.278,6.542-.262,0,0-.127.056-.014.094a71.561,71.561,0,0,1,7.714-.583c-.784.249-1.146.138-.665.381,1.132-.045-.335-.394,1.924-.482a9.961,9.961,0,0,1,2.585.491l-2.131.032c1.1.331,2.759-.035,3.882.015l-.142.15c3.265-.072,3.308-.446,6.819-.444l-.364-.11c1.916-.383,1.61.2,3.522-.086l.581.373c1.265-.1,4.432-.386,6.7-.463-1.285.284-3.94.435-5.583.611a38.117,38.117,0,0,0,4.916-.234,9.62,9.62,0,0,1-1.641.076,32.667,32.667,0,0,1,6.063-.454c-.441.733,6.518.171,8.331.745,4.423-.267,8.773.128,13.925.114-1.824-.579,1.5-.008,1.191-.593a10.153,10.153,0,0,1,1.765.02l3.634.382c.861.179-1.142.116-1.033.248,2.627.073,1.1.259,2.837.433-.354-.213.916-.289,2.413-.194l-2.106-.291c3.674-.272,3.168.523,6.872.255l-1.173.171c1.9-.083,7.005.066,8.873-.357.335.074.776.241-.06.268,4.535.15,10.11-.322,13.631.029l-.347.136a10.62,10.62,0,0,1,2.536-.074c-.056.057-.344.134.048.152a22.288,22.288,0,0,1,3.374-.085l-.962.137c4.421.3,6.8-.226,10.516-.233-.021.422,3.458.634,5.193.765l-.062.058c5.15.212,8.761-.075,13.539-.092,2.946.548,10.024.567,14.773,1-.724-.1.132-.322.98-.332,1.113.128,3.1-.175,2.906.2l-.4-.023c.826.412,3.124.417,4.915.507l.318-.49c4.653.95,12.293.264,14.817,1.072,1.137-.067,2.537.007,3.664-.061L447.1,890c3.129.231,4.69.346,8.565.482l-.8.152c2.183.13,2.8-.638,4.815-.533l.584.438c3.809.217,7.642.8,11.427.652-.065.056-.184.165-.8.145,1.793.106,6.916.7,6.3.107.022.363,3.925.292,5.992.268l-.338.245a18.13,18.13,0,0,1,4.25-.25c.572.072.489.245-.27.127,1.9.265,1.509-.153,3.82.14l-.877.113a9.411,9.411,0,0,0,2.915-.071,12.779,12.779,0,0,1,4,.6,6.433,6.433,0,0,1,2.523-.091c.15.1-.277.128-.491.14,3.278.418,4.916.045,7.161.47.04.091.184.145.37.186-2.614-.2-4.718-.363-4.52-.368-.018.245,2.091.44.386.657a45.252,45.252,0,0,1,6.687.013,1.3,1.3,0,0,1,.265.107l-.215.01a8.4,8.4,0,0,0,1.3.064c.653.092,1.068.155,1.7.208a17.793,17.793,0,0,0,3.463.394c-.066-.274,1.308-.122.035-.445.166.032-.2.016-.9-.028-.159-.005-.346-.016-.451-.008l.074-.018-2.618-.189a9.259,9.259,0,0,1,2.872.125c.554-.129,1.162-.259,1.5-.315,1.411.487,4.171.909,4.539,1.169,3.226.1,7.576.512,9.638.19a2.684,2.684,0,0,1,1.372.343c-.531.005-1.158-.056-1.449-.009,1.837.029,5.414.416,5.88.1,2.288.356-1.321.211,1.846.426l-.436.071c6.171,1.081,10.192.019,17.02,1.371a2.86,2.86,0,0,1-.8-.2c7.83,1.027,16.219,1.289,23.917,2.566a13.97,13.97,0,0,0,3.814.112l.447.338,2.332-.085c3.283.108,5.565,1.3,9.737,1.293l-.51-.253c1.476.205,4.7.419,4.429.613a2.046,2.046,0,0,1,1.075.021l.028.155,3.665.157c2.805.429-.509.545,3.6,1.042,1.535.116,4.4.059,3.842-.107-.616-.077-1.566-.272-1.594-.428l1.407.081c.3-.412,1.434-.742-1.964-1.441l-2.424,0-.747-.3,2.016.216a7.168,7.168,0,0,0-2.689-.206,2.571,2.571,0,0,0-.976-.35l-2.4.154c-.265-.2,1.093-.223-.473-.5-1.123.071,1.012.508-.825.43-1.122-.332-.77-.457-2.132-.439-.176-.135.116-.175.655-.164a33.259,33.259,0,0,0-3.816-.138c-1.166-.386-4.048-.37-3.884-.778a21.288,21.288,0,0,1-3.245,0c2.062-.286-4.113-.469-3.524-.95-1.535.3-5.391-.381-8.052-.4a2.213,2.213,0,0,1,.678-.019,28.326,28.326,0,0,1-2.841-.545c-.228.353-2.547.208-3.815.313-1.781-.541,1.148-.327.612-.729.061.311-3.189-.014-2.6.3-1.369-.361-1.188-.228-1.873-.608-.29.441-1.3-.05-2.484.12-1.989-.43-.475-.488-2.7-.567-1.038-.248.944-.216.944-.216m-52.7-3.748v-.005l1.088.069-1.088-.064m-4.428-.316,1.92.149c.148.1-.027.187-.472.15.246-.044-.793-.173-1.448-.3m9.218,2.564a2.229,2.229,0,0,1-1.025-.151l1.227.065.085-.026a.743.743,0,0,1-.287.112"/><path d="M514.449,893.932c.1,0,.158-.005.29,0l-.413-.093-.254.064.377.026"/><path d="M112.468,888.531l.094.005a1.061,1.061,0,0,1-.2-.036,1,1,0,0,1,.1.031"/><path d="M442.794,887.336l0,.068.39-.039Z"/><path d="M88.017,887.965a1.046,1.046,0,0,0-.322-.064,1.369,1.369,0,0,0,.322.064"/><path d="M77.459,888.059l-1.494-.074c.646.045,1.118.064,1.494.074"/><path d="M69.341,888.043a.371.371,0,0,0-.157.117l.016,0Z"/><path d="M198.385,885.852l.313-.017c.734-.062.235-.035-.313.017"/><path d="M159.991,887.037c.407-.055.808-.108,1.233-.145-.684-.01-1.215-.008-1.233.145"/><path d="M241.265,884.906l0,.005.264,0Z"/><path d="M163.009,886.871a11.807,11.807,0,0,0-1.786.021c.561.01,1.222.028,1.786-.021"/><path d="M34.161,888.433l-.391-.006c.007.018-.016.033-.046.044Z"/><path d="M33.724,888.472l-.434.038a1.539,1.539,0,0,0,.434-.038"/><path d="M32.378,888.59l.913-.081a3.272,3.272,0,0,0-.913.081"/><path d="M44.908,888.4l.122-.1c-.067.021-.11.053-.122.1"/><path d="M48.173,888.325c-.779-.011-1.958-.179-3.043-.1l-.1.079c.51-.153,2.407.2,3.144.023"/><path d="M61.818,889.33l-2.737-.038c.48.1,1.111.227-.133.27,3.453.259-.715-.222,2.87-.232"/><path d="M70.3,889.357c-1.469.07.019.15-.058.21.931-.108,1.157-.135.058-.21"/><path d="M131.613,888.466l-.144.246c1.132-.051.009-.094.144-.246"/><path d="M143.314,887.034l-1.1-.136-.521.232Z"/><path d="M150.262,888.673l-.494.042,1.889-.116Z"/><path d="M253.227,887.1l-.347-.3c-.765.064-.921.4.347.3"/><path d="M297.671,886.323a6.824,6.824,0,0,0,2.505.085c-1-.015-2-.128-2.505-.085"/><path d="M430.9,889.2l-.9.061,1.686-.009Z"/></svg><svg class="fs fs-l" aria-hidden="true" viewBox="0 0 36 910.25" preserveAspectRatio="none" fill="currentColor"><path d="M33.155,900.622c.117.466.281.186.155-1.115l-.379-.9Z"/><path d="M33.131,891.807c-.259-1.522-.65-3.272-.871-2.258.409,1.5.307,1.874.781,3.483.128,1.3.057,2.285-.074,2.073a23.463,23.463,0,0,0,.318,2.72,27.564,27.564,0,0,0-.37-6.1c.036-.487.15-.025.216.081"/><path d="M25.6,764.25l.007.824c.008-.225.005-.508-.007-.824"/><path d="M21.917,685.17a3.119,3.119,0,0,0,.107.881c-.045-.558-.086-1.016-.107-.881"/><path d="M21.68,671.652c0,.29.006.534.009.8a4.248,4.248,0,0,0-.009-.8"/><path d="M25.6,764.25l-.014-2.117a9.172,9.172,0,0,0,.014,2.117"/><path d="M31.152,874.281c.046.441.1.807.162,1.14-.036-.362-.071-.712-.108-1.074a.329.329,0,0,1-.054-.066"/><path d="M27.812,799.08l.04.642c.047.186.1.361.161.525Z"/><path d="M29.5,825.809a1.647,1.647,0,0,0-.437-1.023,5.122,5.122,0,0,1,.264,1.307c.052.006.108-.077.173-.284"/><path d="M31.822,868.217l.089.749c-.023-.2-.062-.523-.089-.749"/><path d="M26.76,779.939a.616.616,0,0,0,.083-.249c-.034,0-.062.1-.083.249"/><path d="M21.839,31.1c.018.022.032-.007.048,0-.02-.157-.036-.206-.048,0"/><path d="M24.682.154l-.007.43c.049.049.1.1.146.1Z"/><path d="M21.091,646.922c0,.048,0,.065,0,.11.055.649.036.281,0-.11"/><path d="M15.948,419.924c-.224,2.574-.334-4.185-.576-.31.1-.361.44,3.517.576.31"/><path d="M31.139,873.586c-.026-.361-.052-.727-.078-1.095.025.5.05.836.078,1.095"/><path d="M15.372,419.613h0l-.023.4c.01-.165.016-.259.025-.4"/><path d="M19.012,589.969a3.1,3.1,0,0,0-.1.584c.027-.02.057-.152.1-.584"/><path d="M20,632.417l0-1.051c-.008.417,0,.755,0,1.051"/><path d="M17.975,567.944a13.411,13.411,0,0,0-.024-1.545c-.012.073-.019.144-.026.238a6.65,6.65,0,0,1,.05,1.307"/><path d="M17.431,545l-.045.425c.01.227.021.492.031.726Z"/><path d="M18.914,100.794a5.97,5.97,0,0,1,.284-1.049c-.2.346-.135-3.026-.284,1.049"/><path d="M31.3,874.258a1.726,1.726,0,0,1-.163-.673c.024.263.046.515.068.761.044.064.083.076.1-.088"/><path d="M15.831,567.067l-.069-3.646c0,1.02.03,2.345.069,3.646"/><path d="M14.489,265.392l-.018-.838a5.776,5.776,0,0,0,.018.838"/><path d="M15.482,552.6c.08-.653.12-1.344.14-2.058a3.348,3.348,0,0,0-.078-.421Z"/><path d="M19.2,99.737l0,.008,0-.008"/><path d="M19.548,75.711c-.15,3.472.278,1.645.45,2.39-.07,4.148-.338,1.907-.576,3.31-.013,2.592.229,4.589.137,6.518-.064.142-.1.516-.156.073.168,2.747-.319,8.121-.1,11.322a1.721,1.721,0,0,1-.1.413c.2-.509.381-.582.5-.471a16.224,16.224,0,0,1-.15,3.473,5.233,5.233,0,0,0-.1-1.485l.034,1.634c-.392,1.455-.024-2.23-.269-2.24-.022,3.184.1,6.9-.093,9.334-.345.5.124-5.7-.3-2.462l.278-3.766c-.629,2.862.13-2.289-.526.337-.29,4.959-.078,5.556-.344,10.5.143,1.122.279-.358.422.763.091,7.048-1,5.51-.738,10.7a15.519,15.519,0,0,1,.226,5.556l-.325-1.268c-.2,4.8.436,2.761.023,7.785-.114-.9,0-3.781-.064-3.055-.4,3.251.131,2.313.049,4.819l-.342.509c-.062,5.118-.13,10.759-.2,16.428-.086-.316-.155-1.29-.3.032-.038,3.576-.174,7.389-.353,11.169s-.366,7.53-.533,10.975l.214,2.642c-.019.612-.155,1.133-.193.468-.174,2.684.174.144.252,1.439-.019,1.529-.212,2.015-.272,1.044.118,4.748.171,13.52-.255,18.508l-.058-.976c-.212,3.888.463,4.4.111,8.005l-.032-.693c-.338,8.441-.325,17.776-.832,24.211.382,1.233-.325,8.355.228,8.908-.362,4.817-.439,3.434-.744,10.222-.058,1.813.3,2.709.324,4.953l-.3.05.256,3.049-.38,1.614.039,2.1c.032-.838.163-1.779.246-1.65a47.167,47.167,0,0,1-.5,8.084l.114,7.776a15.949,15.949,0,0,1-.191-2.507c.228,4.153-.323.75-.114,4.555.076-.508.17.278.228.365-.2,1.893-.24,6.207-.2,9.4l-.2-.615c-.106,5.765-.018,12.156-.083,18.627.117-2.32.463-1.784.479.114l-.318.756c.18,1.227.136-1.981.347.537-.058,2.416-.369,1.621-.457.233l.08,2.939c-.094.172-.137-.518-.253-.7.181,1.207-.36,5.07-.042,6.813l-.094.164c-.063,6.469.016,9.4-.019,14.673.268.1.189,2.165.391,3.736-.092,3.872-.31,8.169-.3,12.835.129,3.28.226.959.383,2.434-.245.24-.229,4.9-.4,2.482.031,5.6.037,7.153.225,14.236.1-.769.146-1.633.228-1.185a7.778,7.778,0,0,1-.224,2.739l-.025-.339c.36,7.949-.754,18.349-.23,24.678l-.028-.354.307,6.563c-.023,3.02-.2-1.811-.332.425.452,7.079.01,11.188.319,17.018-.693,4.519.151,16.018-.272,22.115l.168-.354a13.89,13.89,0,0,1-.117,3.067c.131-.166.142-1.71.24-.733.283,13.338.11,27.534.126,41.213.025,5,.918,2.825.6,9.137l-.341-1.785c.263,5.044.326,10.2.4,15.337.1,5.133.2,10.239.466,15.175a7.126,7.126,0,0,1-.2-1.566,41.731,41.731,0,0,0,.347,7.748c.012,1.539-.162.36-.236,1.31-.089,2.1.408,5.248.2,6.365-.033.19-.088-.587-.114-.969.141,1.361.112,6.356.347,5.044-.044,3.711.274,7.09.182,10.051.338,1.922,0,6.351.429,6.953-.435-.254-.216,6.51.075,8.849-.154-.782-.075,2.041-.283,1.127.086,2.675.239,5.124.447,4.652-.369,4.943.712,9.894.133,12.688.469,7.939.846,15.288,1.16,22.432-.438-.244-.279-7.9-.721-7.579.379,6.776.866,10.675.962,17.4-.006,1.744-.216-.982-.307-1.567.371,6.768.438,13.1.886,19.115a7.889,7.889,0,0,1-.165-1.277c.059,1.188.041,2.765.232,2.624l-.1-1.156c.212-1.907.771,4.7.929,4.9-.637-2,.083,5.957-.746,2.781.067.78.2,1.758.321,1.573,0,1.162-.057,1.533-.251.362.267,4.25.418,2.731.559,6.585-.095-.01-.161-.786-.287-1.181a53.155,53.155,0,0,1,.559,7.158c-.064-.193-.124.188-.159-.784.239,5.593.851,9.515.9,15.658-.48-1.793-.057,2.093-.4,2.433l.245,3.3.113-1.331c.125,2.89.5,5.432.5,7.921l-.245-2.141.315,5.412-.005-3.071c.317,2.916.436-.332.513,3.518-.072-.78.127,2.89-.014,4.406v-.01a37.89,37.89,0,0,1,.374,5.03c-.089.56-.414-.429-.474-.064.362,1.4.392,6.763.79,8.534-.1-.591-.29-.614-.319-.417l.3,1.173c-.016,1.342-.045,1.54-.2,1.329.14,4.029.393-1.3.417,3.488-.037-.374-.065-.194-.137-.973.117,4.8.576,9.265.658,13.681-.3,1.318-.263-3.849-.5-2.345.177,3.178.435,6.464.672,9.726.255,3.26.5,6.5.625,9.573l-.022-1.148c.552.827,0,4.593.4,7.691-.079-.759-.335-.983-.267-.781.144,4.217.585,8.606,1.086,14.98l-.173-.784c.017,2.489.283,6.541.368,9.226.172.789.233,2.324.372,1.381-.285,8.309,1.206,15.75,1.068,23.116-.056-.876-.242-2.083-.2-1.385l.5,6.238a8.71,8.71,0,0,0,.174-2.148,31.99,31.99,0,0,1,.484,4.087c-.319-2.8-.352.045-.4,1.266.055-.208.155.2.217.1-.191,3.286.477.52.487,4.99l-.13-.229c.161,1.664.408,3.19.486,4.99-.209.761-.228-1.767-.445-1.869.17,2.524.789,4.953.675,7.254-.137-1.068-.233-2.611-.369-3.678a33.1,33.1,0,0,0,.014,4.643l0-.183.127,4.284.015-1.094c.858,3.118.516,6.427,1.212,10.656-.666-4.111-.28-.669-.588-.968-.013,1.092,0,2.751-.112,2.285.357,2,.023,3.371.538,6.188-.085.133.123,2.153-.138,1.714.233,2.612.123-.629.254-.416.549,4.012.258,9.5,1.085,15.267.525,4.987.9,5.889,1.38,10.517-.04,1.576-.427-1.259-.427-1.259a63.467,63.467,0,0,0,.467,6.806c-.115-.476-.149.025-.2.758.157,1.908.427,1.253.464,3.782a13.17,13.17,0,0,1-.505-1.882c.269,2.242.536,4.459.814,6.78-.119.629-.343-1.389-.5-2.2a67.093,67.093,0,0,0,.929,7.565l-.025-1.686c.078.953-.186.506-.282-.194a7.4,7.4,0,0,1-.051-3.377l.175,1.655c.426-1.743-.55-6.658-.75-10l.493,1.365-.566-3.4c.053-.736.239-1.25.413.4.03-2.408-.288-2.11-.212-4.183.018-.229.044-.127.075.082l-.281-2.332c.115.453.253-.408.3,1.033-.062-4.215-.766-6.751-.576-8.353l.049.35c-.538-5.817-.33-.544-.974-4.891l.514-2.989-.331-.554c-.031-.6-.092-1.792.04-1.58-.354-2.224-.1.39-.378-.9.05-2.91-.642-7.972-.219-8.654-.285-1.025,0,2.779-.344-.3.444-.914-.305-3.567-.239-6.226.307.8.325,3.309.392.649-.533-1.568-.221-5.155-.441-7.38-.353-.083-.442-4.841-.787-8.577.13.23-.243-7.054-.331-10.543l.064.1c-.391-.653-.546-4.249-.779-6.859.216.09.328.556.508,1.967l-.152-2.458a18.8,18.8,0,0,1-.392-2.929l.3.6c-.21-3.272-.724-6.571-.784-10.792-.257-.223-.5,3.389-.9-1.056.123-.173.34-.35.457.812a17.811,17.811,0,0,1-.168-2.127L26.68,786c-.005-1.923-.239-.992-.3-2.527.19.02.074-1.143.235-.931.039.39-.006,1.342.1,1.925a38.05,38.05,0,0,1,.046-4.527c-.1.157-.253.015-.345-1.25-.189-3.273.166-1.133.161-3.048-.173-.785-.15-2.881-.434-2.921a4.583,4.583,0,0,1,.129-1.516c-.215-1.687-.459-7.911-.657-5.986l0,.436c-.008-.081-.017-.177-.027-.276v0c-.577-5.538-.458-11.544-.873-17.047l.094,0c-.283-3.284-.455-7.317-.783-9.656-.052-.972.049-2.3.183-1.894a55.116,55.116,0,0,1-.352-6.427,9.412,9.412,0,0,1,.246,2.585,58.036,58.036,0,0,0-.376-7.515c.3,1.183.191-2.475.049-4.025l-.069,2.3c-.115-1.745-.163-3.273-.213-4.826l.356.824c.08-6.7-1.207-12.029-.793-17.149-.3-1.759.009,3.639-.323,2.069-.1-3.078.212-6.3.169-7.267-.017-4.221-.643-3.911-.724-8.326-.087.569-.365,1.115-.622-2.176-.1-3.081.3-3.8.482-1.865.043.738.023,1.1-.017,1.066.087.993.195,2.3.262,1.072l-.131-.395c.045-1.532-.16-5.766.071-4.78-.214-2.321-.231-.986-.211.739-.01-3.955-.294-6.168-.327-10.238-.038.649-.148,1.25-.171.607-.085-5.969-.314-2.617-.516-6.656.086-2.3.443.806.145-3.255.023-2.488.28-.538.41.446-.358-3.7-.118-6.929-.158-9.047l.165,1.948c-.1-1.165-.132-2.121-.169-3.094l-.184,1.123a9.4,9.4,0,0,1,.056-2.1c-.193-1.175-.343.919-.634-1.417.057-1.532-.3-4.648-.019-5.187.08,4.809.282-.542.484,3.523-.065-.783-.1-1.74-.1-2.891.027-.174.069.16.1.473.1-4.608-.42-2.1-.593-6.866.192.6.28-1.116.214-1.893.069,1.921-.248.929-.444-.828.017-3.06-.223-3.317-.268-4.918l.007,1.829a30.525,30.525,0,0,1-.362-4.27c.125-.186.164,1.931.193,1.169-.387-2.354.107-5.354-.218-8.645.057-1.531.312-.158.339-1.5-.355-3.688.106-4.01-.2-7.89-.195,1.127-.133,1.322-.437-1.407l.351,6.382-.453-4.088c.054,1.928.265,4.063.26,5.219-.244-1.947-.181-1.748-.343-.819.263-2.649-.355-5.223-.215-8.28l.566.075c.115-4.593-.532-8.136-.568-14.093l-.041,1.916c-.248-.792-.141-3.674-.289-5.6.193.173.226-1.034.319-1.86-.137.1-.118-4.357-.51-4.887L18.571,583c-.042-4.809-.7-5.47-.775-10.093.247,1.387.317-.717.556,2.374a13.814,13.814,0,0,0-.182-2.951c.091-.9-.382-4.271-.245-5.694a9.979,9.979,0,0,1-.342-2.588c.032-.19.093,0,.093,0-.1,0-.2-2.708-.369-1.189.484-4.768-.334-13.284.079-17.435-.137-3.366-.287-7.422-.368-10.479.061.2.094.008.087.587.083-4.221-.6-2.581-.507-7.384.25-2.458.22,2.545.3,1.014.606-.679-.212-5.79.079-9.027l.054.781c.156-2.472-.368-6.017-.412-10.051,0,0,.059.2.094.022-.391-2.752-.568-7.972-.708-11.851.26,1.2.153,1.76.389,1.019-.059-1.739-.388.517-.506-2.954a22.484,22.484,0,0,1,.456-3.974l.06,3.274c.317-1.683-.071-4.239-.037-5.965l.152.218c-.119-5.018-.5-5.082-.544-10.477l-.105.559c-.413-2.942.174-2.474-.144-5.411l.364-.895c-.118-1.944-.46-6.808-.58-10.3.307,1.973.508,6.052.709,8.576-.024-1.928-.12-6.552-.32-7.554a22.723,22.723,0,0,1,.106,2.522,77.335,77.335,0,0,1-.567-9.314c.74.673.033-10.017.61-12.81-.313-6.794.031-13.485-.062-21.4-.551,2.812-.031-2.312-.611-1.822a23.592,23.592,0,0,1-.007-2.713l.313-5.591c.162-1.326.14,1.753.27,1.583.019-4.038.237-1.7.375-4.368-.2.548-.308-1.4-.242-3.7l-.249,3.242c-.346-5.642.459-4.88.116-10.567l.2,1.8c-.137-2.919-.059-10.768-.505-13.629.068-.516.229-1.2.269.086.081-6.976-.474-15.529-.177-20.951l.142.53a25.928,25.928,0,0,1-.118-3.9c.059.084.141.525.151-.078-.048-.689-.245-3.458-.159-5.182l.158,1.474c.2-6.8-.374-10.444-.463-16.151.427.016.553-5.338.651-8.009l.059.093c.127-7.922-.221-13.461-.316-20.8.5-4.55.337-15.427.662-22.743-.087,1.118-.326-.187-.356-1.488.1-1.717-.246-4.753.137-4.475l-.014.612c.4-1.29.31-4.822.374-7.578l-.5-.461c.858-7.2.058-18.894.783-22.819-.1-1.741-.057-3.9-.153-5.623l.268.1c.153-4.82.229-7.225.267-13.184l.172,1.218c.076-3.36-.7-4.258-.667-7.359l.419-.925c.074-5.864.61-11.788.382-17.589.057.1.169.271.162,1.221.08-2.76.542-10.667-.037-9.679.362-.059.188-6.047.109-9.217l.253.5a42.269,42.269,0,0,1-.363-6.5c.057-.883.232-.769.135.4.213-2.943-.194-2.3.037-5.872l.137,1.336a21.122,21.122,0,0,0-.156-4.468,29.838,29.838,0,0,1,.463-6.191,14.933,14.933,0,0,1-.176-3.864c.1-.238.137.414.157.742.307-5.065-.072-7.547.3-11.025a1.042,1.042,0,0,0,.178-.584c-.14,4.026-.262,7.269-.271,6.965.245.007.4-3.244.649-.647-.1-2.616-.353-7.093-.132-10.26a2.813,2.813,0,0,1,.1-.416l.017.329a19.84,19.84,0,0,0,.027-2.005c.073-1.011.124-1.652.16-2.624a42.131,42.131,0,0,0,.3-5.347c-.273.125-.16-2-.447-.015a6.139,6.139,0,0,1,0,1.386c0,.245-.005.532,0,.693,0-.032-.012-.07-.02-.112-.03,1.065-.07,2.454-.115,4.032a21.786,21.786,0,0,1,.044-4.416c-.145-.838-.292-1.76-.358-2.279.448-2.207.791-6.479,1.042-7.066.013-4.957.286-11.669-.114-14.8a6.059,6.059,0,0,1,.294-2.137c.024.815-.016,1.781.042,2.223-.036-2.819.226-8.342-.1-9.027.28-3.543.249,2.006.371-2.872l.08.662c.956-9.567-.259-15.624.9-26.227a6.5,6.5,0,0,1-.175,1.251c.836-12.106.677-24.993,1.767-36.926a32.736,32.736,0,0,0-.008-5.854l.324-.723-.159-3.562c0-5.04,1.132-8.674.983-15.062l-.234.811c.149-2.285.24-7.248.444-6.855a4.715,4.715,0,0,1-.02-1.649l.154-.062.016-5.629c.322-4.349.565.711.905-5.64.057-2.365-.11-6.749-.254-5.867a8.662,8.662,0,0,1-.368,2.494L24.675.585c-.424-.415-.8-2.1-1.367,3.187l.091,3.71-.274,1.179.139-3.111a16.866,16.866,0,0,0-.1,4.141,5.739,5.739,0,0,0-.312,1.537l.246,3.65c-.195.43-.265-1.645-.48.785.114,1.71.469-1.61.461,1.21a9.508,9.508,0,0,0-.356,3.317c-.129.286-.18-.157-.19-.982.047,1.854-.181,4.891.008,5.856C22.2,26.9,22.3,31.3,21.887,31.1c.072.586.171,3.27.106,4.967-.352-3.123-.34,6.35-.84,5.505.341,2.315-.2,8.3-.151,12.371a5.128,5.128,0,0,1-.036-1.036c-.145,2.286-.325,2.944-.467,4.411.361.31.3,3.877.453,5.808-.476,2.788-.369-1.723-.752-.858.309-.127.1,4.886.394,3.943a12,12,0,0,1-.539,2.935c.452.4,0,2,.212,3.792-.358,3.094-.471.78-.468,4.2-.21,1.616-.251-1.424-.251-1.424m-2.166,81.132h-.006c.017-.7.031-1.295.04-1.675-.007.349-.017.832-.034,1.675m-.222,6.816c.031-.829.069-1.863.109-2.956.1-.236.187.025.159.711a13.209,13.209,0,0,0-.268,2.245M19.5,149.3a5.141,5.141,0,0,1-.122,1.585c.008-.509.018-1.1.03-1.887-.007-.032-.021-.1-.029-.128a1.413,1.413,0,0,1,.121.43"/><path d="M19.208,147.35c0-.156,0-.242-.005-.445-.028.22-.054.429-.081.641.024.132.049.267.071.385,0-.2.01-.4.015-.581"/><path d="M25.614,765.218l0-.144a2.137,2.137,0,0,1-.021.3c.007-.1.017-.1.024-.159"/><path d="M14.488,257.8l.068-.009-.049-.6Z"/><path d="M26.815,802.768a2.347,2.347,0,0,0-.038.5,3.111,3.111,0,0,0,.038-.5"/><path d="M27.75,818.965l.045,2.3c-.006-.994-.025-1.718-.045-2.3"/><path d="M28.381,831.425a.6.6,0,0,0,.13.236v-.024Z"/><path d="M18.238,633.34c-.011-.167-.021-.333-.03-.481-.095-1.126-.045-.36.03.481"/><path d="M21.221,692.294c-.077-.624-.153-1.238-.213-1.89.027,1.051.059,1.866.213,1.89"/><path d="M15.838,567.467c0,.007,0,0,.005.007,0-.141-.008-.266-.012-.407Z"/><path d="M20.887,687.662c0,1.052.046,1.929.12,2.742-.021-.862-.04-1.876-.12-2.742"/><path d="M31.9,885.379l.03.6c.017-.011.034.023.048.069Z"/><path d="M31.975,886.048l.078.664a3.55,3.55,0,0,0-.078-.664"/><path d="M32.217,888.108l-.165-1.4a7.718,7.718,0,0,0,.165,1.4"/><path d="M30.878,868.9l-.11-.182c.027.1.063.166.11.182"/><path d="M30.5,863.891c.061,1.2,0,3.01.177,4.672l.088.151c-.2-.774-.023-3.7-.265-4.823"/><path d="M30.266,842.915l.2,4.2c.052-.74.125-1.713.282.193-.053-5.308-.168,1.107-.484-4.393"/><path d="M29.617,829.893c.187,2.252.149-.036.215.08-.183-1.424-.228-1.769-.215-.08"/><path d="M24.256,735.834l.256.215c-.128-1.737-.095-.012-.256-.215"/><path d="M22.143,717.9l-.074,1.7.26.8Z"/><path d="M23.4,707.195l.07.758-.221-2.9Z"/><path d="M17.758,549.079l-.289.533c.08,1.176.423,1.414.289-.533"/><path d="M16.155,480.792a15.935,15.935,0,0,0,.045-3.85c0,1.535-.1,3.069-.045,3.85"/><path d="M16.586,275.948l.077,1.375-.039-2.59Z"/></svg>
+<div class="lab">_El origen</div>
+<div class="qh">
+
+<h2 class="wr">«¿Qué desearías haber aprendido en la escuela?»</h2>
+</div>
+<div class="cols">
+<figure style="margin:0;flex:1 1 340px" class="rv"><img class="sotf" src="assets/img/school_of_the_future.jpg" alt="«School of the Future», instalación de Candy Chang: un pupitre rodeado de cientos de pelotas rojas" width="872" height="525"><figcaption>«School of the Future», Candy Chang. Centre for the Living Arts, Alabama, 2013.</figcaption></figure>
+<div class="rv" style="flex:1 1 480px">
+<p>En 2013, Candy Chang, artista, diseñadora y urbanista que transforma espacios públicos en lugares de reflexión y conexión comunitaria, realizó una instalación en el Centre for the Living Arts, una galería situada a solo dos manzanas de la primera escuela pública de Alabama (EE. UU.).</p>
+<p>En ella se podía encontrar un pupitre rodeado de cientos de pelotas rojas. Sobre él, un libro con la pregunta «¿Qué desearías haber aprendido en la escuela?», que respondieron las miles de personas que visitaron la exposición «School of the Future» durante los diez meses que estuvo abierta al público.</p>
+<p>Ese ejercicio de Candy Chang nos ha inspirado y nos ha llevado a crear nuestro propio espacio para la reflexión sobre las grandes preguntas que nos presenta el futuro. Un espacio compartido en el que reunirnos personas expertas y la comunidad pedagógica para hablar sobre cómo podemos dotar de herramientas a las nuevas generaciones en relación a algunos de los grandes retos que el futuro «nos», pero sobre todo «les», presenta.</p>
+<p class="thanks">Gracias por ser parte de este gran reto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 · PARTICIPA -->
+<style>
+.part{position:relative;overflow:hidden;background:var(--o);padding:clamp(80px,10vw,152px) var(--pad)}
+.pelw{grid-column:1;grid-row:2;align-self:center;justify-self:center;width:clamp(180px,26vw,400px);margin-top:clamp(24px,4vw,64px);animation:pelgira 40s linear infinite}
+.pel{display:block;width:100%;filter:brightness(0);will-change:transform}
+@keyframes pelgira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pelw{animation:none}}
+.part h2{position:relative;max-width:1100px;padding-right:clamp(80px,14vw,220px);font-size:clamp(40px,7.4vw,120px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin-top:clamp(24px,3vw,40px)}
+.part form{position:relative;display:flex;flex-direction:column;gap:18px}
+.part label{font-size:clamp(19px,1.9vw,26px);line-height:1.3}
+.part textarea{min-height:160px;padding:18px;font:18px/1.5 Aeonik,sans-serif;border:0;background:#fff;resize:vertical}
+.part .row p{font-size:14px}
+.part-g{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px);align-items:start;margin-top:clamp(24px,3vw,40px)}
+.part-g h2{margin-top:0;grid-column:1/-1;max-width:none}
+.pcs{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(48px,5vw,80px);grid-column:2;grid-row:2;margin-top:clamp(24px,4vw,64px)}
+@media (max-width:900px){.part-g{grid-template-columns:1fr}.pcs{grid-column:1;grid-row:auto;margin-top:0}.pelw{grid-column:1;grid-row:auto;width:clamp(140px,40vw,220px)}}
+.fin{position:relative;overflow:hidden;background:#fff;padding:clamp(20px,3.5vw,62px) var(--pad) clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:center;gap:clamp(40px,5vw,72px)}
+.fin-f{position:relative;z-index:1;width:clamp(140px,12vw,180px);height:auto;display:block;will-change:transform}
+.fin-l{width:clamp(320px,80vw,1200px);line-height:0;will-change:transform}
+.fin-l img{width:100%;display:block}
+.pcs .pc{display:flex;flex-direction:column;gap:18px}
+.part .num{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.part .nd{width:8px;height:8px;border-radius:50%;background:#000}
+.pcs h3{font-size:clamp(19px,1.9vw,26px);line-height:1.3;font-weight:400}
+.pcs .pc>p{font-size:16px;line-height:1.5}
+.btn-av,.av .btn{transition:background .3s ease,color .3s ease}.btn-av:hover{background:#fff;color:#000}
+@media (max-width:900px){.pcs{grid-template-columns:1fr}}
+.av{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .35s ease;overflow:auto}
+.av.open{opacity:1}.av[hidden]{display:none}
+.av-p{position:relative;width:min(760px,100%);background:#fff;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:18px;transform:translateY(16px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.av.open .av-p{transform:none}
+.av h2{font-size:clamp(26px,3vw,40px);line-height:1.08;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.av p{font-size:16px;line-height:1.5}
+
+</style>
+<section class="part" id="participa">
+<div class="lab" style="position:relative">_Participa</div>
+<div class="part-g">
+<h2 class="rv">La próxima pregunta también es tuya</h2>
+<div class="pelw" aria-hidden="true"><img class="pel" src="assets/img/ilustracion_pelota_playa.svg" alt=""></div>
+<div class="pcs rv">
+<div class="pc">
+<div class="num"><span class="nd" aria-hidden="true"></span>01 · _Propón una pregunta</div>
+<h3>¿Qué pregunta te gustaría que abordáramos en un próximo Galderak?</h3>
+<p>Solo el texto. Sin datos personales obligatorios.</p>
+<div><button class="btn btn-av" type="button" data-tf="pregunta">Proponer una pregunta</button></div>
+</div>
+<div class="pc">
+<div class="num"><span class="nd" aria-hidden="true"></span>02 · _Aviso del próximo encuentro</div>
+<h3>¿Quieres que te avisemos cuando organicemos el próximo Galderak?</h3>
+<p>Te escribiremos solo para contarte cuándo y dónde será el próximo encuentro.</p>
+<div><button class="btn btn-av" type="button" data-tf="aviso">Quiero que me aviséis</button></div>
+</div>
+</div>
+</div>
+</section>
+<section class="fin" aria-label="Galderak"><div class="fin-l"><img src="assets/img/logotipo_GALDERAK.svg" alt="Galderak"></div><img class="fin-f" src="assets/img/logotipo_ASKORA_future_lab_horizontal.svg" alt="Una iniciativa de Askora Future Lab"></section>
+
+<!-- FOOTER askora.com (reserva: lo sustituye el footer general de la web) -->
+
+<!-- Overlay de vídeo (YouTube) -->
+<div class="av" id="av" role="dialog" aria-modal="true" aria-labelledby="avT" hidden>
+<button class="vo-x" type="button" id="avX" aria-label="Cerrar">CERRAR <i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></i></button>
+<div class="av-p">
+<div class="lab">_Galderak · Typeform</div>
+<h2 id="avT"></h2>
+<p>Aquí se abrirá el formulario de Typeform de Askora. Falta añadir su enlace.</p>
+</div>
+</div>
+<div class="vo" id="vo" role="dialog" aria-modal="true" aria-label="Vídeo" hidden>
+<button class="vo-x" type="button" id="voX" aria-label="Cerrar">CERRAR <i><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></i></button>
+<div class="vo-f" id="voF"><iframe id="voI" referrerpolicy="strict-origin-when-cross-origin" title="Vídeo de Galderak" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</div>
+
+<script>
+{
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titular del hero: palabra a palabra
+const ht = document.getElementById('heroT');
+const splitHero = txt => {
+  if (rm) { ht.textContent = txt; return; }
+  ht.innerHTML = '';
+  txt.split(' ').forEach((w, i) => {
+    const s = document.createElement('span'); s.className = 'w';
+    const it = document.createElement('i'); it.style.animationDelay = (0.35 + i * 0.06).toFixed(2) + 's'; it.textContent = w;
+    s.appendChild(it); ht.appendChild(s); ht.appendChild(document.createTextNode(' '));
+  });
+};
+const heroES = ht.textContent;
+splitHero(heroES);
+
+// Preguntas de cada edición: mismo efecto palabra a palabra, al entrar en pantalla
+const wrs = [...document.querySelectorAll('.wr')].map(el => ({ el, es: el.textContent }));
+const splitWR = (el, txt) => {
+  if (rm) { el.textContent = txt; el.classList.add('in'); return; }
+  el.innerHTML = '';
+  txt.split(' ').forEach((w, i) => {
+    const s = document.createElement('span'); s.className = 'w';
+    const it = document.createElement('i'); it.style.transitionDelay = (0.1 + i * 0.06).toFixed(2) + 's'; it.textContent = w;
+    s.appendChild(it); el.appendChild(s); el.appendChild(document.createTextNode(' '));
+  });
+};
+wrs.forEach(o => splitWR(o.el, o.es));
+
+// Cita de Future Lab: mismo efecto palabra a palabra, conservando las bolitas
+const wqs = [...document.querySelectorAll('.wrq')].map(el => ({ el, parts: [...el.childNodes].map(n => n.nodeType === 3 ? { t: n.textContent.trim() } : { dot: true }).filter(p => p.dot || p.t) }));
+const splitWQ = (o, l) => {
+  const el = o.el; el.innerHTML = ''; let i = 0;
+  const add = (node, sp = true) => { const w = document.createElement('span'); w.className = 'w'; const it = document.createElement('i'); it.style.transitionDelay = (0.1 + i++ * 0.05).toFixed(2) + 's'; it.appendChild(node); w.appendChild(it); el.appendChild(w); if (sp) el.appendChild(document.createTextNode(' ')); };
+  o.parts.forEach(p => {
+    if (p.dot) { const d = document.createElement('span'); d.className = 'dot'; d.setAttribute('aria-hidden', 'true'); add(d, false); }
+    else (l === 'es' ? p.t : tr(p.t, l)).split(' ').forEach(t => add(document.createTextNode(t)));
+  });
+  if (rm) el.classList.add('in');
+};
+wqs.forEach(o => { o.el.classList.add('wr'); splitWQ(o, 'es'); });
+
+
+// Aparición al entrar en pantalla
+// Se repite cada vez: entra al aparecer en pantalla y se reinicia cuando el elemento sale del todo
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.intersectionRatio >= 0.18) e.target.classList.add('in');
+  else if (!e.isIntersecting && !rm) e.target.classList.remove('in');
+}), { threshold: [0, 0.18] });
+// El titular del hero también se vuelve a animar al volver arriba
+{
+  const hero = ht.closest('section') || ht.parentElement; let fuera = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) fuera = true;
+    else if (fuera && !rm) { fuera = false; splitHero(tr(heroES, lang)); }
+  }), { threshold: 0 }).observe(hero);
+}
+document.querySelectorAll('.rv, .que, .frame, .lt, .wr').forEach(el => io.observe(el));
+
+// Lista que se activa con el scroll
+const lt = document.getElementById('lista');
+const vis = [...lt.querySelectorAll('.lv > div')];
+const its = [...lt.querySelectorAll('.li > div:not(.lab)')];
+let cur = 0;
+const setStep = i => {
+  if (i === cur) return;
+  cur = i;
+  vis.forEach((v, k) => v.classList.toggle('on', k === i));
+  its.forEach((v, k) => v.classList.toggle('on', k === i));
+};
+its.forEach((d, k) => d.querySelector('button').addEventListener('click', () => {
+  const r = lt.getBoundingClientRect();
+  const span = lt.offsetHeight - innerHeight;
+  scrollTo({ top: scrollY + r.top + span * (k + 0.5) / 3, behavior: rm ? 'auto' : 'smooth' });
+  setStep(k);
+}));
+
+// Bucle de scroll: parallax de esferas, lista, zoom de fotos, pelota
+const sph = [...document.querySelectorAll('.sph:not(.sph2)')];
+const sph2 = [...document.querySelectorAll('.sph2')];
+const que = document.getElementById('que-es');
+const ehs = [...document.querySelectorAll('.eh .ph')];
+const pel = document.querySelector('.pel');
+const heroImg = document.querySelector('.stage');
+// Esferas del hero: 5 posiciones que se alternan
+{
+  const A = { el: document.getElementById('bA'), sh: document.getElementById('shA'), s: 19, floor: 93 };
+  const B = { el: document.getElementById('bB'), sh: document.getElementById('shB'), s: 16.7, floor: 86 };
+  const R = 1813 / 864;
+  const ground = b => b.floor - b.s / 2 * R;
+  const P = [
+    [[40.4, null], [59.7, 47.4]],
+    [[36, 44], [63, null]],
+    [[46, null], [66, 36]],
+    [[42, 50], [57, 42]],
+    [[38, null], [61, null]]
+  ];
+  const place = (b, x, y) => {
+    const gy = ground(b), cy = y === null ? gy : y;
+    const lift = Math.min(1, (gy - cy) / 35);
+    b.el.style.left = x + '%'; b.el.style.top = cy + '%';
+    const w = b.s * (1.05 + lift * 0.5);
+    b.sh.style.left = x + '%'; b.sh.style.top = b.floor + '%';
+    b.sh.style.width = w + '%'; b.sh.style.height = (w * R * 0.16) + '%';
+    b.sh.style.opacity = (0.95 - lift * 0.6).toFixed(2);
+  };
+  let k = 0;
+  const step = () => { const p = P[k % P.length]; place(A, p[0][0], p[0][1]); place(B, p[1][0], p[1][1]); k++; };
+  step();
+  if (!rm) setInterval(step, 2800);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+let ticking = false;
+const frame = () => {
+  ticking = false;
+  const vh = innerHeight;
+  const lr = lt.getBoundingClientRect();
+  const p = clamp(-lr.top / (lr.height - vh), 0, 0.999);
+  setStep(Math.floor(p * 3));
+  if (rm) return;
+  if (lr.bottom > 0 && lr.top < vh) sph2.forEach(s => { s.style.transform = 'translate3d(0,' + ((p - 0.5) * -240 * s.dataset.s).toFixed(1) + 'px,0)'; });
+  const qr = que ? que.getBoundingClientRect() : null;
+  if (qr && qr.bottom > 0 && qr.top < vh) {
+    const qp = (vh - qr.top) / (vh + qr.height) - 0.5;
+    sph.forEach(s => { s.style.transform = 'translate3d(0,' + (qp * -220 * s.dataset.s).toFixed(1) + 'px,0)'; });
+  }
+  ehs.forEach(ph => {
+    const r = ph.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    // Zoom marcado + parallax: la foto se acerca/aleja y se desplaza más despacio que el scroll
+    const t = clamp((vh - r.top) / (vh + r.height), 0, 1);
+    const sc = 1.5 - 0.42 * clamp(t / 0.75, 0, 1);
+    const y = (t - 0.5) * -0.2 * r.height;
+    ph.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
+  });
+  pel.style.transform = 'rotate(' + (scrollY * 0.04).toFixed(1) + 'deg)';
+  if (scrollY < vh * 1.2) heroImg.style.transform = 'translate(-50%, calc(-57% + ' + (scrollY * 0.22).toFixed(1) + 'px)) scale(1.22)';
+};
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+frame();
+
+
+// Pila de fotos del encuentro: cada 2,4 s cae una foto encima de la anterior, en bucle
+{
+  const pile = document.querySelector('.pile');
+  if (pile) {
+    const ims = [...pile.querySelectorAll('img')];
+    const rot = [-4, 3, -2, 5, -3, 2, -5, 4], dx = [-10, 8, -4, 12, -8, 6, -12, 4], dy = [6, -4, 8, -6, 2, -8, 4, -2];
+    ims.forEach((im, i) => { im.style.setProperty('--r', rot[i % 8] + 'deg'); im.style.setProperty('--x', dx[i % 8] + 'px'); im.style.setProperty('--y', dy[i % 8] + 'px'); });
+    let z = 1, n = 0;
+    const drop = () => {
+      const im = ims[n % ims.length];
+      im.classList.remove('on'); im.style.transition = 'none'; void im.offsetWidth; im.style.transition = '';
+      im.style.zIndex = ++z; im.classList.add('on');
+      // la foto que queda tres por debajo se oculta para poder volver a caer
+      const old = ims[(n - 3 + ims.length * 9) % ims.length]; if (n >= 3 && old !== im) old.classList.remove('on');
+      n++;
+    };
+    if (rm) { ims.slice(0, 3).forEach((im, i) => { im.style.zIndex = i + 1; im.classList.add('on'); }); }
+    else { drop(); setInterval(drop, 2400); }
+  }
+}
+
+// Carruseles de píldoras
+document.querySelectorAll('.arr').forEach(a => {
+  const car = a.closest('.row').parentElement.querySelector('.car');
+  a.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const item = car.firstElementChild;
+    car.scrollBy({ left: Number(b.dataset.d) * (item.offsetWidth + 16), behavior: rm ? 'auto' : 'smooth' });
+  }));
+  // Flechas al 50% cuando no se puede avanzar en esa dirección
+  const [prev, next] = a.querySelectorAll('button');
+  const upd = () => {
+    const max = car.scrollWidth - car.clientWidth - 2;
+    prev.disabled = car.scrollLeft <= 2;
+    next.disabled = car.scrollLeft >= max;
+  };
+  car.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); car.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * (car.firstElementChild.offsetWidth + 16), behavior: 'smooth' }); }
+  });
+});
+
+// Idioma: castellano / euskera (textos EU en borrador, pendientes de revisión)
+const EU = {"Proponer una pregunta": "Proposatu galdera bat", "Propón una pregunta": "Proposatu galdera bat", "Aviso del próximo encuentro": "Hurrengo topaketaren abisua", "_Galderak · Typeform": "_Galderak · Typeform", "Aquí se abrirá el formulario de Typeform de Askora. Falta añadir su enlace.": "Hemen irekiko da Askoraren Typeform formularioa. Esteka gehitzea falta da.", "01 · _Propón una pregunta": "01 · _Proposatu galdera bat", "02 · _Aviso del próximo encuentro": "02 · _Hurrengo topaketaren abisua", "¿Quieres que te avisemos cuando organicemos el próximo Galderak?": "Hurrengo Galderak antolatzen dugunean abisatzea nahi duzu?", "Te escribiremos solo para contarte cuándo y dónde será el próximo encuentro.": "Hurrengo topaketa noiz eta non izango den kontatzeko bakarrik idatziko dizugu.", "Quiero que me aviséis": "Abisatu iezadazue", "_Galderak": "_Galderak", "Nombre": "Izena", "Email": "Posta elektronikoa", "Empresa o centro": "Enpresa edo ikastetxea", "Cargo": "Kargua", "He leído y acepto la política de privacidad": "Pribatutasun-politika irakurri eta onartzen dut", "[Texto legal pendiente]": "[Lege-testua zehazteke]", "Avisadme": "Abisatu", "Formulario pendiente de conectar: no se ha enviado ningún dato.": "Formularioa konektatzeke dago: ez da daturik bidali.", "Ver la playlist completa en YouTube": "Ikusi zerrenda osoa YouTuben", "Leer la crónica del encuentro": "Irakurri topaketaren kronika", "VER VIDEO": "IKUSI BIDEOA", "_No te lo pierdas": "_Ez galdu", "Una iniciativa de Askora Future Lab": "Askora Future Labeko ekimena", "_Encuentros para reflexionar hoy sobre los grandes retos del mañana": "_Biharko erronka handiei buruz gaur gogoeta egiteko topaketak", "Ver los encuentros": "Ikusi topaketak", "_Qué es Galderak": "_Zer da Galderak", "Pensar en preguntas, no en respuestas cerradas": "Galderetan pentsatu, ez erantzun itxietan", "Creemos que los grandes retos de la educación no se resuelven en solitario, y que antes de buscar soluciones hay que hacerse buenas preguntas. Por eso, en Galderak nos sentamos a conversar: para escuchar, compartir experiencias reales y sumar miradas distintas. Sin respuestas cerradas, pensando juntas y juntos.": "Uste dugu hezkuntzaren erronka handiak ez direla bakarka konpontzen, eta irtenbideak bilatu aurretik galdera onak egin behar direla. Horregatik, Galderaken elkarrizketan esertzen gara: entzuteko, benetako esperientziak partekatzeko eta begirada desberdinak batzeko. Erantzun itxirik gabe, elkarrekin pentsatuz.", "Una gran pregunta": "Galdera handi bat", "_Una gran pregunta": "_Galdera handi bat", "Cada edición aborda un reto concreto del futuro de la educación.": "Edizio bakoitzak hezkuntzaren etorkizuneko erronka zehatz bati heltzen dio.", "Tres miradas expertas": "Hiru begirada aditu", "_Tres miradas expertas": "_Hiru begirada aditu", "Perspectivas complementarias que inspiran y provocan, sin buscar una única respuesta.": "Elkar osatzen duten ikuspegiak, inspiratu eta eragiten dutenak, erantzun bakar baten bila ibili gabe.", "Una conversación que llega más lejos": "Urrunago iristen den elkarrizketa", "_Una conversación que llega más lejos": "_Urrunago iristen den elkarrizketa", "Una conversación abierta a la comunidad educativa y que trasciende el espacio físico en formato de píldoras de conocimiento.": "Hezkuntza-komunitateari irekitako elkarrizketa, espazio fisikoa gainditzen duena ezagutza-pilulen bidez.", "_Encuentros": "_Topaketak", "02 · Bienestar emocional": "02 · Ongizate emozionala", "01 · Educación medioambiental": "01 · Ingurumen-hezkuntza", "Edición 02": "02 edizioa", "Edición 01": "01 edizioa", "_3 de diciembre de 2026": "_2026ko abenduaren 3a", "_Universidad de Deusto, Campus de Bilbao": "_Deustuko Unibertsitatea, Bilboko campusa", "Ante el creciente reto de la salud mental en la infancia y la juventud": "Haurren eta gazteen osasun mentalaren erronka gero eta handiagoaren aurrean", "_¿Cómo podemos crear escuelas que favorezcan el bienestar emocional de las generaciones del futuro?": "_Nola sor ditzakegu etorkizuneko belaunaldien ongizate emozionala bultzatuko duten eskolak?", "Un reto que ya está en las aulas y que marcará el futuro de la educación. Esta vez lo conversamos en la universidad, con quienes serán el profesorado del mañana, para reconocer lo avanzado, entender lo que aún preocupa y descubrir qué más podemos activar.": "Ikasgeletan dagoeneko dagoen eta hezkuntzaren etorkizuna markatuko duen erronka da. Oraingoan unibertsitatean hitz egin dugu horretaz, biharko irakasleak izango direnekin, egindako aurrerapenak aitortzeko, oraindik kezkatzen duena ulertzeko eta zer gehiago jar dezakegun martxan aurkitzeko.", "_Píldoras del encuentro": "_Topaketaren pilulak", "[Título pendiente]": "[Izenburua zehazteke]", "_Píldora": "_Pilula", "Conversación": "Elkarrizketa", "_Tres miradas expertas": "_Hiru begirada aditu", "Realidad social y retos de la infancia": "Gizarte-errealitatea eta haurtzaroaren erronkak", "Coordinadora de UNICEF Comité País Vasco": "UNICEF Euskal Herriko Batzordeko koordinatzailea", "Una fotografía de la salud mental de la infancia y la adolescencia a partir de los estudios e indicadores de UNICEF.": "Haurren eta nerabeen osasun mentalaren argazkia, UNICEFen azterlan eta adierazleetatik abiatuta.", "Investigación y evidencia científica": "Ikerketa eta ebidentzia zientifikoa", "Universidad de Deusto · Equipo de investigación eDucaR": "Deustuko Unibertsitatea · eDucaR ikerketa-taldea", "Doctora en Educación y psicóloga. Investiga la promoción de la salud mental en entornos educativos (IMPROVA, MERIT Award).": "Hezkuntzan doktorea eta psikologoa. Hezkuntza-inguruneetan osasun mentala sustatzea ikertzen du (IMPROVA, MERIT Award).", "Experiencia educativa": "Hezkuntza-esperientzia", "Responsable de Orientación · EGILUZE Taldea": "Orientazio-arduraduna · EGILUZE Taldea", "Docente del centro Egiluze, donde impulsan acciones para abordar este tema desde las aulas.": "Egiluze ikastetxeko irakaslea; bertan, gai honi ikasgeletatik heltzeko ekintzak bultzatzen dituzte.", "_Vídeo resumen": "_Laburpen-bideoa", "El encuentro, resumido": "Topaketa, laburbilduta", "Ver el vídeo resumen →": "Ikusi laburpen-bideoa →", "Ver la playlist completa en YouTube →": "Ikusi zerrenda osoa YouTuben →", "Leer la crónica del encuentro →": "Irakurri topaketaren kronika →", "_26 de noviembre de 2025": "_2025eko azaroaren 26a", "Educación medioambiental en tiempos de negacionismo climático": "Ingurumen-hezkuntza klima-ukazioaren garaian", "_¿Cómo educar medioambientalmente a la juventud en un contexto de negacionismo climático?": "_Nola eman ingurumen-hezkuntza gazteei klima-ukazioaren testuinguruan?", "La crisis climática es un reto complejo que necesita enfoques múltiples y, sobre todo, acción desde lo cotidiano. Hablamos de micromisiones, de cooperación y de la emoción como motor del aprendizaje.": "Klima-krisia erronka konplexua da, eta ikuspegi anitz eta, batez ere, egunerokotik abiatutako ekintza behar ditu. Mikromisioez, lankidetzaz eta emozioaz ikaskuntzaren motor gisa hitz egin genuen.", "Comunicación medioambiental": "Ingurumen-komunikazioa", "Experta en comunicación medioambiental · Embajadora de Ashoka": "Ingurumen-komunikazioan aditua · Ashokako enbaxadorea", "Propone abordar la crisis climática desde las micromisiones: empezar por lo que emociona, motiva y empodera.": "Klima-krisiari mikromisioetatik heltzea proposatzen du: hunkitzen, motibatzen eta ahalduntzen duenetik hastea.", "Mirada institucional": "Begirada instituzionala", "Director de Innovación Social y ODS · Gobierno Vasco": "Gizarte Berrikuntza eta GJHen zuzendaria · Eusko Jaurlaritza", "Defiende la cooperación ante los problemas complejos, con los centros educativos como espacios privilegiados para el cambio.": "Arazo konplexuen aurrean lankidetza defendatzen du, ikastetxeak aldaketarako gune pribilegiatu gisa hartuta.", "Director de la ikastola Lauaxeta": "Lauaxeta ikastolako zuzendaria", "Comparte la experiencia de Lauaxeta, donde la emoción es el motor del aprendizaje e implica a alumnado, profesorado y familias.": "Lauaxetako esperientzia partekatzen du: bertan, emozioa da ikaskuntzaren motorra, eta ikasleak, irakasleak eta familiak inplikatzen ditu.", "«En Askora aprendimos que una pregunta puede transformar un comedor. En Galderak queremos compartir las preguntas que pueden ayudarnos a transformar las escuelas.»": "«Askoran ikasi genuen galdera batek jantoki bat eralda dezakeela. Galderaken, eskolak eraldatzen lagun diezaguketen galderak partekatu nahi ditugu.»", "«En Askora aprendimos que una pregunta puede transformar un comedor.": "«Askoran ikasi genuen galdera batek jantoki bat eralda dezakeela.", "En Galderak queremos compartir las preguntas que pueden ayudarnos a transformar las escuelas.»": "Galderaken, eskolak eraldatzen lagun diezaguketen galderak partekatu nahi ditugu.»", "¿Por qué una empresa que gestiona comedores escolares se hace preguntas sobre el futuro de la educación?": "Zergatik egiten ditu hezkuntzaren etorkizunari buruzko galderak eskola-jantokiak kudeatzen dituen enpresa batek?", "Cada día comen con Askora cerca de 9.000 niñas y niños en colegios e ikastolas de Euskadi. Hace diez años nos preguntamos qué comedor querían quienes lo viven cada día. De esa pregunta nació Askora Mahi-Mahi, un modelo que convierte el comedor en una experiencia educativa y divertida. Porque entendemos el comedor como una extensión de las aulas, donde educar importa tanto como comer bien.": "Egunero, Euskadiko ikastetxe eta ikastoletako ia 9.000 haurrek jaten dute Askorarekin. Duela hamar urte, galdetu genion geure buruari zer jantoki nahi zuten egunero bizi dutenek. Galdera horretatik sortu zen Askora Mahi-Mahi, jantokia esperientzia hezigarri eta dibertigarri bihurtzen duen eredua. Izan ere, jantokia ikasgelen luzapentzat hartzen dugu, non hezteak ondo jatea bezainbeste axola duen.", "Askora Future Lab es el espacio desde el que seguimos haciéndonos preguntas con la mirada puesta en el futuro.": "Askora Future Lab da etorkizunari begira galderak egiten jarraitzeko dugun gunea.", "_El origen": "_Jatorria", "«¿Qué desearías haber aprendido en la escuela?»": "«Zer gustatuko litzaizuke eskolan ikasi izana?»", "En 2013, Candy Chang, artista, diseñadora y urbanista que transforma espacios públicos en lugares de reflexión y conexión comunitaria, realizó una instalación en el Centre for the Living Arts, una galería situada a solo dos manzanas de la primera escuela pública de Alabama (EE. UU.).": "2013an, Candy Changek —espazio publikoak gogoetarako eta komunitate-loturarako leku bihurtzen dituen artista, diseinatzaile eta urbanistak— instalazio bat egin zuen Centre for the Living Artsen, Alabamako (AEB) lehen eskola publikotik bi etxadi eskasera dagoen galerian.", "En ella se podía encontrar un pupitre rodeado de cientos de pelotas rojas. Sobre él, un libro con la pregunta «¿Qué desearías haber aprendido en la escuela?», que respondieron las miles de personas que visitaron la exposición «School of the Future» durante los diez meses que estuvo abierta al público.": "Bertan, ehunka pilota gorriz inguratutako ikasmahai bat zegoen. Haren gainean, liburu bat, «Zer gustatuko litzaizuke eskolan ikasi izana?» galderarekin; «School of the Future» erakusketa bisitatu zuten milaka pertsonek erantzun zuten, hamar hilabetez publikoarentzat zabalik egon zen bitartean.", "Ese ejercicio de Candy Chang nos ha inspirado y nos ha llevado a crear nuestro propio espacio para la reflexión sobre las grandes preguntas que nos presenta el futuro. Un espacio compartido en el que reunirnos personas expertas y la comunidad pedagógica para hablar sobre cómo podemos dotar de herramientas a las nuevas generaciones en relación a algunos de los grandes retos que el futuro «nos», pero sobre todo «les», presenta.": "Candy Changen ariketa horrek inspiratu gaitu, eta etorkizunak planteatzen dizkigun galdera handiei buruz gogoeta egiteko geure gunea sortzera eraman gaitu. Gune partekatua, non adituak eta komunitate pedagogikoa elkartzen garen datozen belaunaldiei tresnak nola eman hitz egiteko, etorkizunak «guri», baina batez ere «haiei», dakarzkien erronka handietako batzuen aurrean.", "Gracias por ser parte de este gran reto.": "Eskerrik asko erronka handi honen parte izateagatik.", "_Participa": "_Parte hartu", "La próxima pregunta también es tuya": "Hurrengo galdera ere zurea da", "¿Qué pregunta te gustaría que abordáramos en un próximo Galderak?": "Zer galderari heltzea nahi zenuke hurrengo Galderaken?", "Escribe tu pregunta…": "Idatzi zure galdera…", "Solo el texto. Sin datos personales obligatorios.": "Testua bakarrik. Datu pertsonalik ez da derrigorrezkoa.", "Enviar pregunta": "Bidali galdera", "Footer general de askora.com": "askora.com-en oin orokorra", "Dos esferas naranjas en un estudio gris": "Bi esfera laranja estudio gris batean", "Cómo funciona Galderak": "Nola funtzionatzen du Galderakek", "Ediciones": "Edizioak", "Idioma": "Hizkuntza", "CERRAR": "ITXI", "Cerrar": "Itxi", "Reproducir vídeo": "Erreproduzitu bideoa", "Píldora anterior": "Aurreko pilula", "Píldora siguiente": "Hurrengo pilula", "Píldoras de la edición 02": "02 edizioko pilulak", "Píldoras de la edición 01": "01 edizioko pilulak", "Pie de página": "Orri-oina", "Formulario pendiente de conectar: la pregunta no se ha enviado.": "Formularioa konektatzeke dago: galdera ez da bidali."};
+const texts = [];
+const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement.closest('script,style,#heroT,.wr,.lang') || !n.nodeValue.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+while (tw.nextNode()) texts.push({ n: tw.currentNode, es: tw.currentNode.nodeValue });
+const attrs = [];
+document.querySelectorAll('[aria-label],[placeholder],[alt]').forEach(el => ['aria-label', 'placeholder', 'alt'].forEach(a => { if (el.hasAttribute(a)) attrs.push({ el, a, es: el.getAttribute(a) }); }));
+const tr = (es, l) => {
+  const k = es.trim();
+  if (l !== 'eu') return es;
+  if (EU[k]) return es.replace(k, EU[k]);
+  if (k.startsWith('Píldora · ')) return es.replace('Píldora · ', 'Pilula · ');
+  return es;
+};
+let lang = 'es';
+const setLang = l => {
+  lang = l;
+  document.documentElement.lang = l;
+  texts.forEach(o => { o.n.nodeValue = tr(o.es, l); });
+  attrs.forEach(o => o.el.setAttribute(o.a, tr(o.es, l)));
+  splitHero(tr(heroES, l));
+  wrs.forEach(o => splitWR(o.el, tr(o.es, l)));
+  wqs.forEach(o => splitWQ(o, l));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  try { localStorage.setItem('galderak-lang', l); } catch (e) {}
+};
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+try { const s = localStorage.getItem('galderak-lang'); if (s === 'eu') setLang('eu'); } catch (e) {}
+
+
+// Overlay de vídeo: cada bloque VIDEO lleva su vídeo de YouTube en data-yt
+// (de momento, todos apuntan a la playlist de Galderak 1.0 como prueba)
+{
+  const vo = document.getElementById('vo'), vf = document.getElementById('voF'), vi = document.getElementById('voI'), vx = document.getElementById('voX');
+  let last = null;
+  const open = b => {
+    last = b;
+    vf.classList.toggle('h', !!b.dataset.h);
+    const sep = b.dataset.yt.includes('?') ? '&' : '?';
+    vi.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + sep + 'autoplay=1&rel=0';
+    vo.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => vo.classList.add('open'));
+    vx.focus();
+  };
+  const close = () => {
+    vo.classList.remove('open'); document.body.style.overflow = '';
+    setTimeout(() => { vo.hidden = true; vi.src = 'about:blank'; }, 350);
+    if (last) last.focus();
+  };
+  document.querySelectorAll('button.vid').forEach(b => b.addEventListener('click', () => open(b)));
+  vx.addEventListener('click', close);
+  vo.addEventListener('click', e => { if (e.target === vo) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !vo.hidden) close(); });
+}
+// Formulario: maqueta sin envío. Conectar aquí con el servidor de ASKORA.
+
+
+// Logo final: sube desde abajo con retraso suave al llegar al final de la página (como el footer de grafik.co.nz)
+{
+  const fin = document.querySelector('.fin'), fl = fin && fin.querySelector('.fin-l');
+  if (fl && !rm) {
+    let cur = 1, tgt = 1;
+    const calc = () => { const r = fin.getBoundingClientRect(); tgt = Math.min(1, Math.max(0, (r.bottom - innerHeight) / r.height)); };
+    const ff = fin.querySelector('.fin-f'); let cur2 = 1;
+    const tick = () => {
+      cur += (tgt - cur) * 0.08;
+      cur2 += (tgt - cur2) * 0.06;   // la firma sube igual, con un pelín más de retraso
+      fl.style.transform = 'translate3d(0,' + (cur * 110).toFixed(2) + '%,0)';
+      if (ff) ff.style.transform = 'translate3d(0,' + (cur2 * fin.offsetHeight * 0.6).toFixed(1) + 'px,0)';
+      requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', calc, { passive: true }); addEventListener('resize', calc); calc(); cur = cur2 = tgt; tick();
+  }
+}
+
+// Formularios de Typeform (Askora). Pegar aquí el ID de cada formulario: es lo que va
+// después de /to/ en su enlace, p. ej. https://askora.typeform.com/to/AbC123 → 'AbC123'
+const TYPEFORM = {
+  pregunta: { es: '', eu: '' },   // «Propón una pregunta»
+  aviso:    { es: '', eu: '' }    // «Avísame del próximo encuentro»
+};
+{
+  const av = document.getElementById('av'), avT = document.getElementById('avT');
+  const names = { pregunta: 'Propón una pregunta', aviso: 'Aviso del próximo encuentro' };
+  let back = null, sdk = null;
+  const loadSdk = () => sdk || (sdk = new Promise((ok, ko) => {
+    const sc = document.createElement('script'); sc.src = 'https://embed.typeform.com/next/embed.js';
+    sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc);
+  }));
+  const openPh = key => { back = document.activeElement; avT.textContent = tr(names[key], lang); av.hidden = false; requestAnimationFrame(() => av.classList.add('open')); document.body.style.overflow = 'hidden'; document.getElementById('avX').focus(); };
+  const closeAv = () => { av.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => { av.hidden = true; }, rm ? 0 : 350); if (back) back.focus(); };
+  document.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => {
+    const key = b.dataset.tf, id = (TYPEFORM[key] || {})[lang] || (TYPEFORM[key] || {}).es;
+    if (!id) { openPh(key); return; }
+    loadSdk().then(() => window.tf.createPopup(id, { size: 90, hidden: { idioma: lang } }).open()).catch(() => openPh(key));
+  }));
+  document.getElementById('avX').addEventListener('click', closeAv);
+  av.addEventListener('click', e => { if (e.target === av) closeAv(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !av.hidden) closeAv(); });
+}
+}
+</script>
+</body>
+</html>
